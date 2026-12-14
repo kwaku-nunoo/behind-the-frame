@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEHIND THE FRAME 🎥</title>
+  <meta name="description" content="BEHIND THE FRAME — An architectural photography project by Kyei Mensah Ofori, exploring light, shadow and buildings at KNUST." />
+
+  <!-- Google Fonts: Libre Caslon Text (Editorial Serif) & Manrope (Modern Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F5F1E8',
+            cream: '#EFEADF',
+            paper: '#E7E0D2',
+            charcoal: '#1B1A18',
+            muted: '#6B665E',
+            earth: '#6E5845',
+            gallerydark: '#141311',
+          },
+          fontFamily: {
+            serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #F5F1E8;
+      --bg-cream: #EFEADF;
+      --bg-paper: #E7E0D2;
+      --ink-charcoal: #1B1A18;
+      --ink-muted: #6B665E;
+      --accent-earth: #6E5845;
+      --hairline: rgba(27, 26, 24, 0.13);
+      --gallery-dark: #141311;
+      --font-display: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-ivory);
+      color: var(--ink-charcoal);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body,
+    button,
+    input,
+    select,
+    textarea {
+      font-family: var(--font-body);
+    }
+
+    .font-serif {
+      font-family: var(--font-display) !important;
+    }
+
+    .font-sans {
+      font-family: var(--font-body) !important;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--ink-charcoal);
+      overflow-x: hidden;
+    }
+
+    /* Delicate Hairline Borders */
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-all { border: 1px solid var(--hairline); }
+
+    /* Subtle Page Transition */
+    .chapter-view {
+      animation: chapterFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes chapterFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Calm IntersectionObserver Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Museum Image Frame & Slow Hover */
+    .plate-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+    }
+
+    .plate-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.7s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .plate-img.is-loaded {
+      opacity: 1;
+    }
+
+    .gallery-card:hover .plate-img.is-loaded {
+      transform: scale(1.025);
+    }
+
+    /* Active Navigation Underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink-charcoal);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Editorial Filter Button */
+    .filter-btn {
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+    .filter-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--accent-earth);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .filter-btn.active {
+      color: var(--ink-charcoal);
+    }
+    .filter-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Editorial Masonry Columns for Gallery */
+    .gallery-masonry {
+      column-count: 1;
+      column-gap: 2.25rem;
+    }
+    @media (min-width: 768px) {
+      .gallery-masonry {
+        column-count: 2;
+        column-gap: 2.75rem;
+      }
+    }
+    @media (min-width: 1200px) {
+      .gallery-masonry {
+        column-count: 3;
+        column-gap: 3rem;
+      }
+    }
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Composition Guides Overlay (Stage 03) */
+    .comp-guides {
+      opacity: 0;
+      transition: opacity 0.55s ease;
+      pointer-events: none;
+    }
+    .comp-guides.visible {
+      opacity: 1;
+    }
+
+    /* Before/After Tonal Slider (Stage 05) */
+    .tonal-compare {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .tonal-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .tonal-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background-color: rgba(245, 241, 232, 0.85);
+      pointer-events: none;
+    }
+    .tonal-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background-color: rgba(245, 241, 232, 0.92);
+      border: 1px solid rgba(27, 26, 24, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-charcoal);
+      pointer-events: none;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      background-color: var(--gallery-dark);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Archival Monochrome Filter for Julius Shulman Plate */
+    .archival-mono {
+      filter: grayscale(100%) contrast(1.06) sepia(12%);
+    }
+
+    /* Fallback Antique Paper State */
+    .plate-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background-color: var(--bg-paper);
+      color: var(--ink-muted);
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#E7E0D2] selection:text-[#1B1A18]">
+
+  <!-- =====================================================================
+       FIXED EDITORIAL HEADER NAVIGATION
+       Exact Labels: HOME | RESEARCH & CONCEPT | CREATIVE PROCESS | GALLERY | OTHER COLLECTIONS | REFLECTIONS
+  ===================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#F5F1E8]/92 backdrop-blur-md hairline-b">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <!-- Exhibition Brand Mark -->
+      <a href="#home" data-route="home" class="group flex flex-col leading-none focus:outline-none">
+        <span class="font-serif text-lg md:text-xl tracking-[0.18em] uppercase text-charcoal font-normal">
+          BEHIND THE FRAME
+        </span>
+        <span class="font-sans text-[10px] tracking-[0.22em] uppercase text-muted mt-1 hidden sm:block">
+          Kyei Mensah Ofori
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Exhibition Chapters" class="hidden xl:flex items-center space-x-6">
+        <a href="#home" data-route="home" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">HOME</a>
+        <a href="#research-concept" data-route="research-concept" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">RESEARCH &amp; CONCEPT</a>
+        <a href="#creative-process" data-route="creative-process" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">CREATIVE PROCESS</a>
+        <a href="#gallery" data-route="gallery" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">GALLERY</a>
+        <a href="#other-collections" data-route="other-collections" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">OTHER COLLECTIONS</a>
+        <a href="#reflections" data-route="reflections" class="nav-link text-[11px] tracking-[0.2em] uppercase text-muted hover:text-charcoal">REFLECTIONS</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" aria-label="Toggle Exhibition Menu" aria-expanded="false" class="xl:hidden p-2 -mr-2 text-charcoal focus:outline-none">
+        <span id="menuIconOpen" class="block">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+            <line x1="3" y1="8" x2="21" y2="8" />
+            <line x1="3" y1="16" x2="21" y2="16" />
+          </svg>
+        </span>
+        <span id="menuIconClose" class="hidden">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+            <line x1="5" y1="5" x2="19" y2="19" />
+            <line x1="19" y1="5" x2="5" y2="19" />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Mobile Editorial Drawer -->
+    <div id="mobileMenu" class="hidden xl:hidden bg-[#F5F1E8] hairline-b px-6 py-10">
+      <nav aria-label="Mobile Exhibition Chapters" class="flex flex-col space-y-6">
+        <a href="#home" data-route="home" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">HOME</a>
+        <a href="#research-concept" data-route="research-concept" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">RESEARCH &amp; CONCEPT</a>
+        <a href="#creative-process" data-route="creative-process" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">CREATIVE PROCESS</a>
+        <a href="#gallery" data-route="gallery" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">GALLERY</a>
+        <a href="#other-collections" data-route="other-collections" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">OTHER COLLECTIONS</a>
+        <a href="#reflections" data-route="reflections" class="mobile-nav-link font-serif text-2xl tracking-[0.08em] text-charcoal">REFLECTIONS</a>
+      </nav>
+      <div class="mt-10 pt-6 hairline-t">
+        <p class="font-serif italic text-base text-muted">"Every frame has a story beyond what we see."</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN EXHIBITION VIEWPORT (Dynamically Renders Active Chapter)
+  ===================================================================== -->
+  <main id="app" class="flex-1 pt-20" aria-live="polite"></main>
+
+  <!-- =====================================================================
+       QUIET MUSEUM FOOTER (No Contact Section)
+  ===================================================================== -->
+  <footer class="mt-24 hairline-t bg-[#EFEADF]/60">
+    <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="font-serif text-lg tracking-[0.16em] uppercase text-charcoal">BEHIND THE FRAME</p>
+        <p class="text-[11px] tracking-[0.18em] uppercase text-muted mt-1">An Architectural Photography Exhibition &middot; Kyei Mensah Ofori</p>
+      </div>
+      <div class="flex flex-wrap gap-x-7 gap-y-2 text-[10px] tracking-[0.2em] uppercase text-muted">
+        <a href="#home" data-route="home" class="hover:text-charcoal transition-colors">HOME</a>
+        <a href="#research-concept" data-route="research-concept" class="hover:text-charcoal transition-colors">RESEARCH &amp; CONCEPT</a>
+        <a href="#creative-process" data-route="creative-process" class="hover:text-charcoal transition-colors">CREATIVE PROCESS</a>
+        <a href="#gallery" data-route="gallery" class="hover:text-charcoal transition-colors">GALLERY</a>
+        <a href="#other-collections" data-route="other-collections" class="hover:text-charcoal transition-colors">OTHER COLLECTIONS</a>
+        <a href="#reflections" data-route="reflections" class="hover:text-charcoal transition-colors">REFLECTIONS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       FULL-SCREEN MUSEUM LIGHTBOX VIEWER
+  ===================================================================== -->
+  <div id="lightbox" class="lightbox-overlay fixed inset-0 z-50 flex flex-col justify-between p-5 md:p-10" role="dialog" aria-modal="true" aria-label="Photograph Viewer">
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between text-[#F5F1E8]/80">
+      <span id="lbCounter" class="text-[11px] tracking-[0.25em] uppercase font-sans">01 / 06</span>
+      <button id="lbClose" aria-label="Close Viewer" class="p-2 text-[#F5F1E8]/80 hover:text-[#F5F1E8] transition-colors flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase">
+        <span class="hidden sm:inline">CLOSE</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Center Image Stage -->
+    <div class="relative flex-1 flex items-center justify-center my-4 min-h-0">
+      <button id="lbPrev" aria-label="Previous Photograph" class="absolute left-0 md:left-2 z-10 p-3 text-[#F5F1E8]/65 hover:text-[#F5F1E8] transition-colors">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="max-w-5xl max-h-full w-full h-full flex items-center justify-center px-10 md:px-16">
+        <div
+          id="lbCompare"
+          class="tonal-compare plate-frame aspect-[4/3] max-h-[72vh] w-full hidden"
+          data-image-compare
+          role="slider"
+          tabindex="0"
+          aria-label="Before and after photograph comparison"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="50"
+        >
+          <img id="lbBeforeImage" src="" alt="" class="absolute inset-0 w-full h-full object-contain" />
+          <div class="tonal-after-wrap" data-after-wrap>
+            <img id="lbAfterImage" src="" alt="" class="absolute inset-0 w-full h-full object-contain" />
+          </div>
+          <span class="absolute top-3 left-3 text-[10px] tracking-[0.18em] uppercase bg-[#141311]/75 text-[#F5F1E8] px-2.5 py-1 pointer-events-none">BEFORE</span>
+          <span class="absolute top-3 right-3 text-[10px] tracking-[0.18em] uppercase bg-[#141311]/75 text-[#F5F1E8] px-2.5 py-1 pointer-events-none">AFTER</span>
+          <div class="tonal-divider" data-compare-divider></div>
+          <div class="tonal-handle" data-compare-handle aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <polyline points="8 7 3 12 8 17" />
+              <polyline points="16 7 21 12 16 17" />
+            </svg>
+          </div>
+        </div>
+        <img id="lbImage" src="" alt="" class="hidden max-h-[72vh] max-w-full w-auto h-auto object-contain transition-opacity duration-500" />
+      </div>
+
+      <button id="lbNext" aria-label="Next Photograph" class="absolute right-0 md:right-2 z-10 p-3 text-[#F5F1E8]/65 hover:text-[#F5F1E8] transition-colors">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Bottom Curatorial Placard -->
+    <div class="max-w-3xl mx-auto w-full text-center text-[#F5F1E8] pt-3 border-t border-[#F5F1E8]/15">
+      <div class="flex items-center justify-center gap-3 text-[10px] tracking-[0.22em] uppercase text-[#F5F1E8]/60 mb-1.5">
+        <span id="lbPlate">PLATE I</span>
+        <span>&middot;</span>
+        <span id="lbPrinciple">LIGHT &amp; SHADOW</span>
+      </div>
+      <h3 id="lbTitle" class="font-serif text-xl md:text-2xl font-normal tracking-wide text-[#F5F1E8]"></h3>
+      <p id="lbNote" class="font-sans text-xs md:text-sm text-[#F5F1E8]/70 mt-1.5 font-light leading-relaxed max-w-2xl mx-auto"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EXHIBITION APPLICATION SCRIPT
+       1. CENTRALIZED PHOTOGRAPHY ASSETS (`EXHIBITION_ASSETS`)
+       2. FIVE CONNECTED CHAPTER TEMPLATES
+       3. ROUTING, INTERACTIONS, COMPOSITION GUIDES, TONAL SLIDER & LIGHTBOX
+  ===================================================================== -->
+  <script>
+    /**
+     * ============================================================================
+     * EXHIBITION_ASSETS — CENTRALIZED PHOTOGRAPHY CATALOGUE
+     * ============================================================================
+     * The exhibition catalogue contains the final image paths and curatorial text.
+     */
+    const EXHIBITION_ASSETS = {
+      hero: {
+        plate: 'PLATE 00',
+        title: 'Threshold of Afternoon Light',
+        url: 'after 1.jpeg',
+        alt: 'Architectural interior bathed in dramatic diagonal light and shadow',
+        caption: 'Light, Shadow & Frame — Opening Exhibition Plate',
+      },
+
+      homeTriptych: [
+        {
+          plate: 'PLATE I',
+          principle: 'LIGHT & SHADOW',
+          title: 'Monolith in Afternoon Sun',
+          aspect: 'aspect-[4/5]',
+          url: 'after 2.jpeg',
+          alt: 'Minimalist concrete architectural facade with sharp geometric shadow',
+        },
+        {
+          plate: 'PLATE VII',
+          principle: 'REPETITION',
+          title: 'Rhythm of Structural Fins',
+          aspect: 'aspect-[3/2]',
+          url: 'after 3.jpeg',
+          alt: 'Repeated architectural facade lines creating geometric rhythm',
+        },
+        {
+          plate: 'PLATE X',
+          principle: 'FRAMING',
+          title: 'Passage Through the Arch',
+          aspect: 'aspect-[4/5]',
+          url: 'after 5.jpeg',
+          alt: 'Architectural opening framing layered space and daylight',
+        },
+      ],
+
+      shulmanPortrait: {
+        url: 'Julius Shulman.jpeg',
+        alt: 'Julius Shulman holding a camera',
+        caption: 'Julius Shulman (1910–2009) — Architectural Photographer',
+      },
+
+      principles: [
+        {
+          num: '01',
+          id: 'LIGHT & SHADOW',
+          title: 'LIGHT & SHADOW',
+          explanation: 'Light gives architecture its presence, while shadow gives it depth. Across the hours of the day, shifting illumination transforms flat concrete, plaster, and stone into sculptural studies of contrast, texture, and quiet drama.',
+          notice: 'Observe how the crisp boundary between sunlight and shadow defines the true geometry of the surface.',
+          url: 'after 4.jpeg',
+          alt: 'Dramatic architectural light and shadow across concrete geometry',
+          aspect: 'aspect-[4/5]',
+        },
+        {
+          num: '02',
+          id: 'LEADING LINES',
+          title: 'LEADING LINES',
+          explanation: 'Staircases, railings, corridors, and structural edges act as quiet pathways for the eye. Rather than letting the gaze wander, deliberate architectural lines draw the viewer inward toward a focal point or horizon.',
+          notice: 'Follow the converging edges from the foreground corner toward the quiet vanishing point.',
+          url: 'after 6.jpeg',
+          alt: 'Architectural staircase and corridor creating strong leading lines',
+          aspect: 'aspect-[3/2]',
+        },
+        {
+          num: '03',
+          id: 'REPETITION',
+          title: 'REPETITION',
+          explanation: 'Repeated windows, columns, balconies, and facade fins establish visual cadence. When isolated within the frame, architectural repetition turns structural necessity into calm order and geometric harmony.',
+          notice: 'Notice how the unbroken rhythm of identical forms creates a sense of stillness and scale.',
+          url: 'after 1.jpeg',
+          alt: 'Repeated geometric windows and architectural fins',
+          aspect: 'aspect-[4/5]',
+        },
+        {
+          num: '04',
+          id: 'FRAMING',
+          title: 'FRAMING',
+          explanation: 'Doorways, arches, windows, and foreground structures create a frame within the frame. By enclosing the subject with surrounding architecture, the photograph gains spatial layers and deliberate focus.',
+          notice: 'Look at how the darkened foreground opening isolates and elevates the illuminated space beyond.',
+          url: 'after 2.jpeg',
+          alt: 'Architectural archway framing an interior view',
+          aspect: 'aspect-[3/2]',
+        },
+        {
+          num: '05',
+          id: 'PERSPECTIVE',
+          title: 'PERSPECTIVE',
+          explanation: 'Where the photographer stands alters everything. A low-angle viewpoint emphasizes monumental height; an elevated or diagonal stance reveals spatial depth, structural tension, and unseen relationships.',
+          notice: 'Notice how the camera angle exaggerates verticality and transforms the perceived weight of the building.',
+          url: 'after 3.jpeg',
+          alt: 'Low-angle architectural perspective looking up at geometric structure',
+          aspect: 'aspect-[4/5]',
+        },
+        {
+          num: '06',
+          id: 'COLOUR & CONTRAST',
+          title: 'COLOUR & CONTRAST',
+          explanation: 'Warm afternoon sunlight against cool shaded concrete, neutral stone surfaces, and restrained monochrome tones shape the emotional temperature of an architectural photograph.',
+          notice: 'Observe the restrained tonal balance between warm illuminated planes and cool recessive shadows.',
+          url: 'after 5.jpeg',
+          alt: 'Warm sunlight contrasting with cool neutral architectural shadows',
+          aspect: 'aspect-[3/2]',
+        },
+      ],
+
+      process: {
+        stage1ContactSheet: [
+          {
+            label: 'STUDY 01A',
+            caption: 'Surface and joint details revealed in close observation',
+            url: 'after 4.jpeg',
+            alt: 'Architectural concrete surface detail',
+          },
+          {
+            label: 'STUDY 01B',
+            caption: 'Edges and openings establish the frame',
+            url: 'after 6.jpeg',
+            alt: 'Geometric architectural corner detail',
+          },
+          {
+            label: 'STUDY 01C',
+            caption: 'Repeated elements create a sense of structural rhythm',
+            url: 'after 1.jpeg',
+            alt: 'Architectural facade pattern fragment',
+          },
+        ],
+        stage2Light: [
+          {
+            label: 'EXPOSURE A · DIFFUSE LIGHT',
+            caption: 'Soft illumination revealing subtle surface tones',
+            url: 'after 2.jpeg',
+            alt: 'Architecture under soft diffused daylight',
+          },
+          {
+            label: 'EXPOSURE B · DIRECTIONAL SHADOW',
+            caption: 'Raking sunlight carving depth and contrast',
+            url: 'after 3.jpeg',
+            alt: 'Architecture under sharp directional sunlight and shadow',
+          },
+        ],
+        stage3Composition: {
+          url: 'after 5.jpeg',
+          alt: 'Architectural composition study showing leading lines and edge framing',
+          caption: 'Composition Study — Toggle the overlay to inspect leading lines, framing boundaries, and negative space.',
+        },
+        stage4Perspective: [
+          {
+            label: 'PERSPECTIVE A · LOW-ANGLE SCALE',
+            caption: 'A low viewpoint emphasizes vertical scale and architectural weight',
+            url: 'after 4.jpeg',
+            alt: 'Low-angle upward architectural perspective',
+          },
+          {
+            label: 'PERSPECTIVE B · DIAGONAL DEPTH',
+            caption: 'A diagonal viewpoint reveals spatial recession',
+            url: 'after 6.jpeg',
+            alt: 'Diagonal architectural perspective showing depth',
+          },
+        ],
+        stage5Tone: {
+          url: 'after 1.jpeg',
+          alt: 'Architectural tonal comparison between natural colour and refined monochrome contrast',
+        },
+        stage6Final: {
+          plate: 'FINAL PLATE · EXHIBITION SELECTION',
+          title: 'Silence in Concrete and Light',
+          url: 'after 2.jpeg',
+          alt: 'Final curated architectural photograph uniting light, shadow, geometry, and framing',
+          meta: 'KNUST Campus · Evening Architectural Study',
+        },
+      },
+
+      beforeAfter: [
+        { number: 1, before: 'assets/before-1.jpeg', after: 'after 1.jpeg' },
+        { number: 2, before: 'assets/before-2.jpeg', after: 'after 2.jpeg' },
+        { number: 3, before: 'assets/before-3.jpeg', after: 'after 3.jpeg' },
+        { number: 4, before: 'assets/before-4.jpeg', after: 'after 4.jpeg' },
+        { number: 5, before: 'assets/before-5.jpeg', after: 'after 5.jpeg' },
+        { number: 6, before: 'assets/before-6.jpeg', after: 'after 6.jpeg' },
+      ],
+
+      otherCollections: [
+        {
+          title: 'Campus Landmark',
+          caption: 'A modern campus building framed by mature trees.',
+          url: 'others.jpg.jpeg',
+          alt: 'Modern campus building behind a line of trees',
+        },
+        {
+          title: 'Multipurpose Laboratory',
+          caption: 'A low-angle view of the KNUST Multipurpose Laboratory.',
+          url: 'others 1.jpg.jpeg',
+          alt: 'KNUST Multipurpose Laboratory photographed from below',
+        },
+        {
+          title: 'Campus Walkway',
+          caption: 'An open walkway and landscaped grounds between campus buildings.',
+          url: 'others 2.jpg.jpeg',
+          alt: 'Campus walkway, landscaped grounds and surrounding buildings',
+        },
+        {
+          title: 'Along the Road',
+          caption: 'A monochrome study of roadside buildings and leading lines.',
+          url: 'others 3.jpg.jpeg',
+          alt: 'Black and white view of roadside buildings, utility lines and a road',
+        },
+      ],
+
+      // Six edited photographs featured in the gallery
+      gallery: [
+        {
+          id: 1,
+          plate: 'PLATE I',
+          principle: 'LIGHT & SHADOW',
+          title: 'Rooftops Beyond the Rail',
+          aspect: 'aspect-[4/3]',
+          url: 'after 1.jpeg',
+          note: 'A black-and-white view across nearby rooftops, framed by the soft blur of a railing in the foreground.',
+        },
+        {
+          id: 2,
+          plate: 'PLATE II',
+          principle: 'PERSPECTIVE',
+          title: 'An Unfinished Structure',
+          aspect: 'aspect-[4/3]',
+          url: 'after 2.jpeg',
+          note: 'An elevated view reveals the open geometry and unfinished surfaces of a building under construction.',
+        },
+        {
+          id: 3,
+          plate: 'PLATE III',
+          principle: 'REPETITION',
+          title: 'Colour Across the Facade',
+          aspect: 'aspect-[4/3]',
+          url: 'after 3.jpeg',
+          note: 'Bold yellow forms and repeated balconies give this campus building a strong visual rhythm.',
+        },
+        {
+          id: 4,
+          plate: 'PLATE IV',
+          principle: 'FRAMING',
+          title: 'The Building and the Street',
+          aspect: 'aspect-[4/3]',
+          url: 'after 4.jpeg',
+          note: 'A modern facade rises behind parked cars, bringing the surrounding street into the composition.',
+        },
+        {
+          id: 5,
+          plate: 'PLATE V',
+          principle: 'COLOUR & CONTRAST',
+          title: 'Geometric School Facade',
+          aspect: 'aspect-[4/3]',
+          url: 'after 5.jpeg',
+          note: 'Large geometric colour blocks and repeating windows shape the character of this institutional building.',
+        },
+        {
+          id: 6,
+          plate: 'PLATE VI',
+          principle: 'LEADING LINES',
+          title: 'Residence in the Afternoon',
+          aspect: 'aspect-[4/3]',
+          url: 'after 6.jpeg',
+          note: 'A broad view of a residence and its grounds, with the approach and surrounding lines leading toward the building.',
+        },
+      ],
+
+      closingPlate: {
+        url: 'after 2.jpeg',
+        alt: 'Closing architectural photograph of light, geometry, and stillness',
+      },
+    };
+
+
+
+    // =========================================================================
+    // HELPER: SAFE IMAGE HTML WITH LAZY LOADING & ANTIQUE PAPER FALLBACK
+    // =========================================================================
+    function renderPlateImage(url, alt, extraClasses = '', eager = false) {
+      return `
+        <img
+          src="${url}"
+          alt="${alt.replace(/"/g, '&quot;')}"
+          ${eager ? '' : 'loading="lazy"'}
+          onload="this.classList.add('is-loaded')"
+          onerror="handleImageFallback(this, '${alt.replace(/'/g, "\\'")}')"
+          class="plate-img ${extraClasses}"
+        />
+      `;
+    }
+
+    function renderChapterCta(href, route, label) {
+      return `
+        <a
+          href="${href}"
+          data-route="${route}"
+          class="group inline-flex items-center justify-between gap-8 px-6 py-4 min-w-[250px] bg-[#2447A8] text-white border border-[#2447A8] shadow-[0_10px_30px_rgba(36,71,168,0.18)] text-xs tracking-[0.18em] uppercase transition-all duration-300 hover:bg-[#173786] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447A8] focus-visible:ring-offset-2"
+        >
+          <span>${label}</span>
+          <span class="text-lg transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+        </a>
+      `;
+    }
+
+    window.handleImageFallback = function (imgEl, altText) {
+      const parent = imgEl.parentElement;
+      if (!parent) return;
+      imgEl.remove();
+      const fallback = document.createElement('div');
+      fallback.className = 'plate-fallback';
+      fallback.innerHTML = `
+        <span class="text-[10px] tracking-[0.22em] uppercase text-muted mb-2">EXHIBITION PLATE</span>
+        <p class="font-serif italic text-base text-charcoal/80 max-w-xs">${altText}</p>
+      `;
+      parent.appendChild(fallback);
+    };
+
+    // =========================================================================
+    // PAGE 01 — HOME (THE EXHIBITION ENTRANCE)
+    // =========================================================================
+    function renderHomePage() {
+      const hero = EXHIBITION_ASSETS.hero;
+
+      return `
+        <article class="chapter-view">
+          <!-- Exhibition Title & Identity -->
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-12 md:pb-16 text-center">
+            <p class="text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-muted mb-6">
+              EXHIBITION CATALOGUE &middot; LIGHT, SHADOW &amp; FRAME
+            </p>
+            <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl font-light tracking-[0.12em] uppercase text-charcoal leading-[1.05]">
+              BEHIND THE FRAME
+            </h1>
+            <p class="text-[11px] md:text-xs tracking-[0.26em] uppercase text-earth mt-5">
+              AN ARCHITECTURAL PHOTOGRAPHY EXHIBITION
+            </p>
+            <p class="text-xs md:text-sm tracking-[0.24em] uppercase text-charcoal mt-3 font-medium">
+              KYEI MENSAH OFORI
+            </p>
+            <div class="w-10 h-px bg-charcoal/25 mx-auto my-7"></div>
+            <p class="font-serif italic text-xl md:text-2xl text-muted font-light">
+              "What happens when the people leave?"
+            </p>
+          </section>
+
+          <!-- Monumental Hero Architectural Plate -->
+          <section class="max-w-[1380px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+            <figure class="reveal">
+              <div class="plate-frame aspect-[16/10] md:aspect-[16/9] w-full">
+                ${renderPlateImage(hero.url, hero.alt, '', true)}
+              </div>
+              <figcaption class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-[10px] tracking-[0.22em] uppercase text-muted">
+                <span>${hero.plate} &mdash; ${hero.title}</span>
+                <span>${hero.caption}</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- Minimal Curatorial Opening Note -->
+          <section class="max-w-2xl mx-auto px-6 py-12 md:py-20 text-center reveal">
+            <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">MID-SEMESTER PROJECT &middot; KNUST AFTER 5 PM</p>
+            <p class="font-serif text-2xl md:text-3xl leading-[1.55] text-charcoal font-light">
+              When activity fades and the campus grows quiet, architecture comes into sharper focus.
+            </p>
+          </section>
+
+          <!-- Curatorial Introduction -->
+          <section class="max-w-[1380px] mx-auto px-6 md:px-12 py-12 md:py-20 hairline-t reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+              <div class="lg:col-span-4">
+                <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">ABOUT THE EXHIBITION</p>
+                <h2 class="font-serif text-4xl md:text-5xl leading-[1.12] font-light text-charcoal">
+                  When the day fades.
+                </h2>
+              </div>
+              <div class="lg:col-span-8 lg:pl-8">
+                <p class="font-serif text-2xl md:text-3xl leading-[1.55] text-charcoal font-light mb-8">
+                  Welcome to <em>Behind the Frame</em>. I am Kyei Mensah Ofori, a second-year Communication Design student at <a href="https://www.knust.edu.gh/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-charcoal/30 hover:decoration-charcoal transition-colors">Kwame Nkrumah University of Science and Technology</a>.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 text-sm leading-[1.85] text-charcoal/80 font-light">
+                  <p>
+                    Working on this project strengthened my understanding of architectural and environmental photography. I wanted to explore buildings and their surroundings, with particular attention to structure, perspective and detail.
+                  </p>
+                  <p>
+                    My study includes residential buildings, an unfinished structure and the visual relationships created by their environments. Each location offered an opportunity to observe how form, scale and context influence the appearance of a building.
+                  </p>
+                  <p>
+                    Through a series of photographs taken after 5 pm, I experimented with camera angles, viewpoints and the changing qualities of natural light. These choices allowed me to present familiar spaces in new and engaging ways.
+                  </p>
+                  <p>
+                    Explore the research, creative process and final photographs, including comparisons between the original and edited images. Take a look around and discover what remains beyond the first glance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Continue to the First Chapter -->
+          <section class="max-w-[1380px] mx-auto px-6 md:px-12 pt-10 pb-8 reveal">
+            <div class="hairline-t pt-12 flex justify-end">
+              ${renderChapterCta('#research-concept', 'research-concept', 'START THE EXHIBITION')}
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 02 — RESEARCH & CONCEPT (VINTAGE ARCHITECTURAL JOURNAL)
+    // =========================================================================
+    function renderResearchPage() {
+      const shulman = EXHIBITION_ASSETS.shulmanPortrait;
+      const principlesHtml = EXHIBITION_ASSETS.principles.map(p => `
+        <li class="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 py-8 md:py-10 hairline-t reveal">
+          <div class="md:col-span-3 flex items-baseline gap-4">
+            <span class="font-serif text-2xl text-earth">${p.num}</span>
+            <h3 class="font-sans text-sm md:text-base font-semibold tracking-[0.12em] text-charcoal">${p.title}</h3>
+          </div>
+          <div class="md:col-span-9">
+            <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+              ${p.explanation}
+              <span class="block mt-3">${p.notice}</span>
+            </p>
+          </div>
+        </li>
+      `).join('');
+
+      return `
+        <article class="chapter-view">
+          <!-- Opening Essay Header -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-16">
+            <div class="max-w-3xl">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER II &middot; RESEARCH &amp; CONCEPT</p>
+              <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
+                LIGHT, SHADOW &amp; FRAME
+              </h1>
+              <p class="font-serif italic text-xl md:text-2xl text-muted mt-6 leading-relaxed">
+                Understanding the vision behind the frame.
+              </p>
+              <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light mt-8 max-w-2xl">
+                Architectural photography is not merely the documentation of stone, concrete, and glass. It is an act of interpretation. By observing how light travels across a facade, how shadow defines volume, and how the edges of the viewfinder hold space together, a photograph reveals the quiet character of a structure beyond its everyday appearance.
+              </p>
+            </div>
+          </section>
+
+          <!-- Dedicated Editorial Feature: THE PHILOSOPHY OF SEEING (Julius Shulman) -->
+          <section class="bg-[#EFEADF] hairline-t hairline-b py-20 md:py-28">
+            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+              <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 hairline-b mb-14 reveal">
+                <div>
+                  <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-3">ARTISTIC INFLUENCE &middot; ARCHIVAL JOURNAL FEATURE</p>
+                  <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light tracking-[0.08em] text-charcoal">
+                    THE PHILOSOPHY OF SEEING
+                  </h2>
+                </div>
+                <span class="text-[11px] tracking-[0.22em] uppercase text-muted">JULIUS SHULMAN (1910&ndash;2009)</span>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <!-- Archival Portrait Plate -->
+                <figure class="lg:col-span-4 reveal">
+                  <div class="p-3 bg-[#E7E0D2] hairline-all">
+                    <div class="plate-frame aspect-[4/5]">
+                      ${renderPlateImage(shulman.url, shulman.alt, 'archival-mono')}
+                    </div>
+                  </div>
+                  <figcaption class="text-[10px] tracking-[0.16em] uppercase text-muted mt-4 leading-relaxed">
+                    ${shulman.caption}
+                  </figcaption>
+                </figure>
+
+                <!-- Statements & Interpretations -->
+                <div class="lg:col-span-8 space-y-8 reveal">
+                  <div class="max-w-3xl">
+                    <p class="text-[10px] tracking-[0.24em] uppercase text-earth mb-3">TWO IDEAS THAT SHAPE THE FRAME</p>
+                    <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                    The legendary architectural photographer Julius Shulman demonstrated that photographing architecture is about communicating atmosphere, structure, and lived experience. Two of his observations form the philosophical foundation of <span class="font-serif italic text-base">BEHIND THE FRAME</span>.
+                    </p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <blockquote class="bg-[#F5F1E8]/80 p-6 md:p-8 border-t-2 border-earth/70">
+                      <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">01 &middot; LIGHT &amp; SHADOW</p>
+                      <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
+                        "Shadows have always been sources of mystery, vagueness, drama and dimension."
+                      </p>
+                      <footer class="text-[10px] tracking-[0.12em] uppercase text-muted mt-4 leading-relaxed">
+                        &mdash; Julius Shulman, <em>Introducing Shadows</em>, AIA Journal, February 1973
+                      </footer>
+                      <p class="text-sm leading-[1.8] text-charcoal/80 font-light mt-5 pt-4 border-t border-charcoal/10">
+                        Shadows reveal form, add depth and texture, and set the mood of a photograph.
+                      </p>
+                    </blockquote>
+
+                    <blockquote class="bg-[#F5F1E8]/80 p-6 md:p-8 border-t-2 border-earth/70">
+                      <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">02 &middot; COMPOSITION</p>
+                      <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
+                        "Watch the edges."
+                      </p>
+                      <footer class="text-[10px] tracking-[0.12em] uppercase text-muted mt-4 leading-relaxed">
+                        &mdash; Julius Shulman, oral history interview, Archives of American Art, Smithsonian Institution, 1990
+                      </footer>
+                      <p class="text-sm leading-[1.8] text-charcoal/80 font-light mt-5 pt-4 border-t border-charcoal/10">
+                        What sits at the edges matters as much as the subject: lines, background details and empty space guide the viewer's eye.
+                      </p>
+                    </blockquote>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Connection to the Project -->
+          <section class="hairline-b py-16 md:py-20 reveal">
+            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-12 items-start">
+                <div class="md:col-span-4">
+                  <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-4">FROM INFLUENCE TO PRACTICE</p>
+                  <h2 class="font-serif text-3xl md:text-4xl font-light leading-tight text-charcoal">Connection to my project</h2>
+                </div>
+                <div class="md:col-span-8 md:pt-1">
+                  <p class="text-base md:text-lg leading-[1.85] text-charcoal/85 font-light">
+                    Shulman's ideas shaped the way I approached the KNUST buildings. I looked for how evening shadows reveal form and depth, and paid attention to the edges of each frame so that surrounding details support the photograph rather than distract from it.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- The Six Photographic Principles -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-12">
+            <div class="max-w-2xl mb-10 reveal">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-4">CURATORIAL FRAMEWORK</p>
+              <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-light tracking-[0.06em] text-charcoal">
+                THE SIX PHOTOGRAPHIC PRINCIPLES
+              </h2>
+            </div>
+            <ol class="list-none">
+              ${principlesHtml}
+            </ol>
+          </section>
+
+          <!-- Chapter Progression -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-8 pb-8 reveal">
+            <div class="hairline-t pt-12 flex justify-end">
+              ${renderChapterCta('#creative-process', 'creative-process', 'CONTINUE TO CREATIVE PROCESS')}
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 03 — CREATIVE PROCESS (SIX VISUALLY DISTINCT STAGES)
+    // =========================================================================
+    function renderProcessPage() {
+      const proc = EXHIBITION_ASSETS.process;
+
+      return `
+        <article class="chapter-view">
+          <!-- Page Header -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-16">
+            <div class="max-w-3xl">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER III &middot; CREATIVE PROCESS</p>
+              <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
+                BEHIND THE CREATION OF EACH PHOTOGRAPH
+              </h1>
+              <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light mt-6 max-w-2xl">
+                A visual sequence tracing how an architectural photograph evolves—from initial quiet observation to the final exhibition plate.
+              </p>
+            </div>
+          </section>
+
+          <!-- STAGE 01 — OBSERVATION (Contact-Sheet Study) -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24 hairline-t reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+              <div class="lg:col-span-5">
+                <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 01</p>
+                <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.06em] text-charcoal">OBSERVATION</h2>
+              </div>
+              <div class="lg:col-span-7">
+                <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                  Looking at architecture beyond its obvious appearance. Before framing a full elevation, attention settles on surfaces, structural joints, openings, and surrounding fragments that quietly suggest a photograph.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+              ${proc.stage1ContactSheet.map(item => `
+                <figure>
+                  <div class="plate-frame aspect-[4/3]">
+                    ${renderPlateImage(item.url, item.alt)}
+                  </div>
+                  <figcaption class="mt-3">
+                    <span class="block text-[10px] tracking-[0.22em] uppercase text-earth">${item.label}</span>
+                    <span class="block text-xs text-muted mt-1 font-light">${item.caption}</span>
+                  </figcaption>
+                </figure>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- STAGE 02 — FINDING THE LIGHT (Side-by-Side Comparison) -->
+          <section class="bg-[#EFEADF] hairline-t hairline-b py-16 md:py-24 reveal">
+            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                <div class="lg:col-span-5">
+                  <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 02</p>
+                  <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.06em] text-charcoal">FINDING THE LIGHT</h2>
+                </div>
+                <div class="lg:col-span-7">
+                  <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                    Understanding how sunlight direction, intensity, and time of day reshape an architectural volume. The same structure shifts from quiet neutrality to sculptural contrast as shadows lengthen.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                ${proc.stage2Light.map(item => `
+                  <figure>
+                    <div class="plate-frame aspect-[4/3]">
+                      ${renderPlateImage(item.url, item.alt)}
+                    </div>
+                    <figcaption class="mt-4">
+                      <span class="block text-[10px] tracking-[0.22em] uppercase text-charcoal">${item.label}</span>
+                      <span class="block text-xs text-muted mt-1 font-light">${item.caption}</span>
+                    </figcaption>
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- STAGE 03 — COMPOSITION (Interactive Subtle Guides Toggle) -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div class="max-w-xl">
+                <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 03</p>
+                <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.06em] text-charcoal mb-4">COMPOSITION</h2>
+                <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                  Arranging leading lines, framing boundaries, balance, and negative space so every edge of the photograph carries intention.
+                </p>
+              </div>
+              <button id="toggleGuidesBtn" type="button" class="self-start md:self-end px-5 py-2.5 hairline-all text-[10px] tracking-[0.22em] uppercase text-charcoal hover:bg-[#E7E0D2] transition-colors">
+                SHOW COMPOSITION GUIDES
+              </button>
+            </div>
+
+            <figure>
+              <div class="plate-frame aspect-[16/10] w-full">
+                ${renderPlateImage(proc.stage3Composition.url, proc.stage3Composition.alt)}
+                <!-- Subtle SVG Architectural Composition Overlay -->
+                <svg id="compGuidesSvg" class="comp-guides absolute inset-0 w-full h-full" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+                  <!-- Outer Framing Margin -->
+                  <rect x="48" y="48" width="1504" height="904" fill="none" stroke="rgba(245,241,232,0.72)" stroke-width="1.25" stroke-dasharray="6 6" />
+                  <!-- Golden Ratio / Rule of Thirds Hairlines -->
+                  <line x1="611" y1="0" x2="611" y2="1000" stroke="rgba(245,241,232,0.5)" stroke-width="1" />
+                  <line x1="989" y1="0" x2="989" y2="1000" stroke="rgba(245,241,232,0.5)" stroke-width="1" />
+                  <line x1="0" y1="382" x2="1600" y2="382" stroke="rgba(245,241,232,0.5)" stroke-width="1" />
+                  <line x1="0" y1="618" x2="1600" y2="618" stroke="rgba(245,241,232,0.5)" stroke-width="1" />
+                  <!-- Diagonal Leading Lines -->
+                  <line x1="0" y1="1000" x2="989" y2="382" stroke="rgba(245,241,232,0.8)" stroke-width="1.25" />
+                  <line x1="1600" y1="0" x2="611" y2="618" stroke="rgba(245,241,232,0.8)" stroke-width="1.25" />
+                  <!-- Focal Intersection -->
+                  <circle cx="989" cy="382" r="10" fill="none" stroke="rgba(245,241,232,0.9)" stroke-width="1.5" />
+                </svg>
+              </div>
+              <figcaption class="text-xs text-muted mt-4 font-light">${proc.stage3Composition.caption}</figcaption>
+            </figure>
+          </section>
+
+          <!-- STAGE 04 — PERSPECTIVE (Asymmetrical Diptych) -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-24 hairline-t reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+              <div class="lg:col-span-5">
+                <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 04</p>
+                <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.06em] text-charcoal">PERSPECTIVE</h2>
+              </div>
+              <div class="lg:col-span-7">
+                <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                  Choosing camera position to shape scale, symmetry, and spatial depth. A low-angle elevation elevates monumental height, while a diagonal stance draws the viewer through space.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
+              <figure class="md:col-span-5">
+                <div class="plate-frame aspect-[3/4]">
+                  ${renderPlateImage(proc.stage4Perspective[0].url, proc.stage4Perspective[0].alt)}
+                </div>
+                <figcaption class="mt-4">
+                  <span class="block text-[10px] tracking-[0.22em] uppercase text-charcoal">${proc.stage4Perspective[0].label}</span>
+                  <span class="block text-xs text-muted mt-1 font-light">${proc.stage4Perspective[0].caption}</span>
+                </figcaption>
+              </figure>
+              <figure class="md:col-span-7 md:mt-16">
+                <div class="plate-frame aspect-[3/2]">
+                  ${renderPlateImage(proc.stage4Perspective[1].url, proc.stage4Perspective[1].alt)}
+                </div>
+                <figcaption class="mt-4">
+                  <span class="block text-[10px] tracking-[0.22em] uppercase text-charcoal">${proc.stage4Perspective[1].label}</span>
+                  <span class="block text-xs text-muted mt-1 font-light">${proc.stage4Perspective[1].caption}</span>
+                </figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- STAGE 05 — COLOUR & TONE (Interactive Before/After Slider) -->
+          <section class="bg-[#EFEADF] hairline-t hairline-b py-16 md:py-24 reveal">
+            <div class="max-w-[1280px] mx-auto px-6 md:px-12">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+                <div class="lg:col-span-5">
+                  <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 05</p>
+                  <h2 class="font-serif text-3xl md:text-4xl font-light tracking-[0.06em] text-charcoal">COLOUR &amp; TONE</h2>
+                </div>
+                <div class="lg:col-span-7">
+                  <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
+                    Refining exposure, contrast, and tonal mood. Drag the divider across the plate to compare natural architectural colour against a restrained high-contrast monochrome treatment.
+                  </p>
+                </div>
+              </div>
+
+              <div id="tonalCompare" class="tonal-compare plate-frame aspect-[16/10] w-full" data-image-compare role="slider" tabindex="0" aria-label="Before and after tonal comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                <!-- Base: Natural Architectural Tone -->
+                ${renderPlateImage(proc.stage5Tone.url, proc.stage5Tone.alt)}
+                <!-- Overlay: Refined Monochrome Contrast -->
+                <div id="tonalAfterWrap" class="tonal-after-wrap" data-after-wrap>
+                  <img
+                    src="${proc.stage5Tone.url}"
+                    alt="${proc.stage5Tone.alt}"
+                    class="w-full h-full object-cover block"
+                    style="filter: grayscale(100%) contrast(1.22) brightness(0.95);"
+                  />
+                </div>
+                <!-- Labels -->
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">NATURAL TONE</span>
+                <span class="absolute top-4 right-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">MONOCHROME STUDY</span>
+                <!-- Divider & Handle -->
+                <div id="tonalDivider" class="tonal-divider" data-compare-divider></div>
+                <div id="tonalHandle" class="tonal-handle" data-compare-handle aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polyline points="8 7 3 12 8 17" />
+                    <polyline points="16 7 21 12 16 17" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STAGE 06 — THE FINAL FRAME -->
+          <section class="max-w-[1100px] mx-auto px-6 md:px-12 py-20 md:py-28 text-center reveal">
+            <p class="text-[11px] tracking-[0.26em] uppercase text-earth mb-3">STAGE 06</p>
+            <h2 class="font-serif text-3xl md:text-5xl font-light tracking-[0.06em] text-charcoal mb-6">THE FINAL FRAME</h2>
+            <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light max-w-xl mx-auto mb-12">
+              When observation, light, composition, perspective, and tone align, the photograph is selected for exhibition.
+            </p>
+            <figure>
+              <div class="plate-frame aspect-[16/10] w-full">
+                ${renderPlateImage(proc.stage6Final.url, proc.stage6Final.alt)}
+              </div>
+              <figcaption class="mt-6">
+                <span class="block text-[10px] tracking-[0.24em] uppercase text-earth">${proc.stage6Final.plate}</span>
+                <span class="block font-serif text-2xl text-charcoal mt-1">${proc.stage6Final.title}</span>
+                <span class="block text-xs text-muted mt-2 font-light">${proc.stage6Final.meta}</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <!-- Chapter Progression -->
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-4 pb-8 reveal">
+            <div class="hairline-t pt-12 flex justify-end">
+              ${renderChapterCta('#gallery', 'gallery', 'CONTINUE TO GALLERY')}
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 04 — GALLERY (THE VISUAL HEART OF THE EXHIBITION)
+    // =========================================================================
+    function renderGalleryPage() {
+      return `
+        <article class="chapter-view">
+          <!-- Gallery Header -->
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div>
+                <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-4">CHAPTER IV &middot; EXHIBITION GALLERY</p>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal">
+                  THE EXHIBITION
+                </h1>
+              </div>
+              <p class="font-serif italic text-lg md:text-xl text-muted max-w-md">
+                Select a photograph to compare its original and edited versions.
+              </p>
+            </div>
+
+          </section>
+
+          <!-- Curated Masonry Photography Grid -->
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-6 pb-16">
+            <div id="galleryGrid" class="gallery-masonry"></div>
+          </section>
+
+          <!-- Chapter Progression -->
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-4 pb-8 reveal">
+            <div class="hairline-t pt-12 flex justify-end">
+              ${renderChapterCta('#other-collections', 'other-collections', 'CONTINUE TO OTHER COLLECTIONS')}
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function populateGalleryGrid() {
+      const grid = document.getElementById('galleryGrid');
+      if (!grid) return;
+
+      const items = EXHIBITION_ASSETS.gallery;
+
+      grid.innerHTML = items.map(item => `
+        <figure class="gallery-item gallery-card reveal">
+          <button
+            type="button"
+            data-lightbox-id="${item.id}"
+            class="w-full text-left group focus:outline-none"
+            aria-label="Compare ${item.title} before and after editing"
+          >
+            <div class="plate-frame ${item.aspect} w-full">
+              ${renderPlateImage(item.url, item.title)}
+            </div>
+            <figcaption class="mt-4 flex items-baseline justify-between gap-4">
+              <div>
+                <span class="block text-[10px] tracking-[0.2em] uppercase text-muted">${item.plate} &middot; ${item.principle}</span>
+                <span class="block font-serif text-lg md:text-xl text-charcoal mt-0.5 group-hover:text-earth transition-colors">${item.title}</span>
+              </div>
+              <span class="text-[10px] tracking-[0.18em] uppercase text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0">VIEW</span>
+            </figcaption>
+          </button>
+        </figure>
+      `).join('');
+
+      // Attach Lightbox triggers
+      grid.querySelectorAll('[data-lightbox-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-lightbox-id'));
+          openLightbox(id, items);
+        });
+      });
+
+      observeReveals();
+    }
+
+    // =========================================================================
+    // PAGE 05 — OTHER COLLECTIONS
+    // =========================================================================
+    function renderOtherCollectionsPage() {
+      const collectionsHtml = EXHIBITION_ASSETS.otherCollections.map((item, index) => `
+        <figure class="reveal">
+          <div class="plate-frame aspect-[4/3] w-full">
+            ${renderPlateImage(item.url, item.alt)}
+          </div>
+          <figcaption class="mt-4">
+            <span class="block text-[10px] tracking-[0.22em] uppercase text-muted">COLLECTION ${String(index + 1).padStart(2, '0')}</span>
+            <span class="block font-serif text-xl text-charcoal mt-1">${item.title}</span>
+            <span class="block text-sm text-muted mt-2 font-light leading-relaxed">${item.caption}</span>
+          </figcaption>
+        </figure>
+      `).join('');
+
+      return `
+        <article class="chapter-view">
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-10">
+            <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-4">CHAPTER V &middot; ADDITIONAL PHOTOGRAPHS</p>
+            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal">
+              OTHER COLLECTIONS
+            </h1>
+            <p class="font-serif italic text-lg md:text-xl text-muted mt-6 leading-relaxed max-w-2xl">
+              More views of campus life, architecture and the spaces around them.
+            </p>
+          </section>
+
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
+              ${collectionsHtml}
+            </div>
+          </section>
+
+          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-4 pb-8 reveal">
+            <div class="hairline-t pt-12 flex justify-end">
+              ${renderChapterCta('#reflections', 'reflections', 'CONTINUE TO REFLECTIONS')}
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // PAGE 06 — REFLECTIONS (LOOKING BEYOND WHAT IS SEEN)
+    // =========================================================================
+    function renderReflectionsPage() {
+      return `
+        <article class="chapter-view">
+          <!-- Reflections Header -->
+          <section class="max-w-[1160px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-12">
+            <div class="max-w-3xl">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER VI &middot; REFLECTIONS</p>
+              <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
+                LEARNING TO SEE DIFFERENTLY
+              </h1>
+              <p class="font-serif italic text-xl md:text-2xl text-muted mt-6 leading-relaxed">
+                What this project taught me about architecture, observation, and perspective.
+              </p>
+            </div>
+          </section>
+
+          <section class="max-w-[1160px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+              <div class="lg:col-span-4">
+                <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">THE EXPERIENCE</p>
+                <p class="font-serif text-2xl md:text-3xl leading-[1.45] text-charcoal font-light">
+                  Architecture became more than a subject to photograph; it became a way to practise looking closer.
+                </p>
+              </div>
+              <div class="lg:col-span-7 lg:col-start-6 space-y-6 text-base md:text-lg leading-[1.85] text-muted">
+                <p>
+                  Working on this photography project helped me develop a better understanding of architectural and environmental photography. I chose this theme because I wanted to explore different buildings and their surroundings while capturing interesting structures, perspectives, and details.
+                </p>
+                <p>
+                  During the project, I photographed a range of buildings and environments, including residential buildings and an unfinished structure. I experimented with different camera angles and viewpoints to capture their unique features and surroundings.
+                </p>
+                <p>
+                  One of the key things I learned was how light and shadow can transform an ordinary structure into an interesting photograph. I also became more aware of how lines, shapes, repetition, and framing can influence the composition of an image.
+                </p>
+                <p>
+                  Overall, this experience improved my creativity and observation skills. It taught me to look beyond buildings themselves and appreciate the beauty in their details, surroundings, and imperfections.
+                </p>
+              </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto mt-16 md:mt-24 pt-10 hairline-t text-center reveal">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">WHAT I’LL TAKE WITH ME</p>
+              <p class="font-serif text-2xl md:text-4xl leading-[1.5] text-charcoal font-light">
+                Architectural photography is not just about capturing structures, but about seeing them from a different perspective.
+              </p>
+            </div>
+          </section>
+
+          <!-- Grand Quiet Finale & Colophon (No Contact Section) -->
+          <section class="max-w-[1160px] mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-12 text-center reveal">
+            <div class="plate-frame aspect-[16/9] w-full mb-16 md:mb-20">
+              ${renderPlateImage(EXHIBITION_ASSETS.closingPlate.url, EXHIBITION_ASSETS.closingPlate.alt)}
+            </div>
+
+            <div class="py-10">
+              <p class="font-serif text-3xl sm:text-4xl md:text-5xl font-light tracking-[0.12em] uppercase text-charcoal">
+                LOOK BEYOND WHAT IS SEEN.
+              </p>
+              <div class="w-10 h-px bg-charcoal/25 mx-auto my-8"></div>
+              <p class="font-serif text-lg md:text-xl tracking-[0.2em] uppercase text-charcoal">
+                BEHIND THE FRAME
+              </p>
+              <p class="text-xs tracking-[0.26em] uppercase text-muted mt-2">
+                KYEI MENSAH OFORI
+              </p>
+
+              <div class="mt-14 flex justify-center">
+                ${renderChapterCta('#home', 'home', 'RETURN TO HOME')}
+              </div>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE CONTROLS (COMPOSITION GUIDES & TONAL SLIDER)
+    // =========================================================================
+    function setImageComparisonSliderValue(container, nextValue) {
+      const afterWrap = container.querySelector('[data-after-wrap]');
+      const divider = container.querySelector('[data-compare-divider]');
+      const handle = container.querySelector('[data-compare-handle]');
+      if (!afterWrap || !divider || !handle) return;
+
+      const value = Math.max(0, Math.min(100, nextValue));
+      afterWrap.style.clipPath = `inset(0 0 0 ${value}%)`;
+      divider.style.left = `${value}%`;
+      handle.style.left = `${value}%`;
+      container.setAttribute('aria-valuenow', String(Math.round(value)));
+      container.setAttribute('aria-valuetext', `Before ${100 - Math.round(value)}%, after ${Math.round(value)}%`);
+    }
+
+    function initImageComparisonSliders(root = document) {
+      root.querySelectorAll('[data-image-compare]').forEach(container => {
+        if (container.dataset.compareInitialized) return;
+
+        if (!container.querySelector('[data-after-wrap], #tonalAfterWrap')) return;
+        if (!container.querySelector('[data-compare-divider], #tonalDivider')) return;
+        if (!container.querySelector('[data-compare-handle], #tonalHandle')) return;
+        let isDragging = false;
+
+        const setValue = nextValue => {
+          setImageComparisonSliderValue(container, nextValue);
+        };
+
+        const setValueFromPointer = clientX => {
+          const rect = container.getBoundingClientRect();
+          if (rect.width > 0) setValue(((clientX - rect.left) / rect.width) * 100);
+        };
+
+        container.addEventListener('pointerdown', event => {
+          if (!event.isPrimary) return;
+          isDragging = true;
+          container.setPointerCapture(event.pointerId);
+          setValueFromPointer(event.clientX);
+          event.preventDefault();
+        });
+        container.addEventListener('pointermove', event => {
+          if (isDragging) setValueFromPointer(event.clientX);
+        });
+        container.addEventListener('pointerup', () => { isDragging = false; });
+        container.addEventListener('pointercancel', () => { isDragging = false; });
+        container.addEventListener('keydown', event => {
+          const value = Number(container.getAttribute('aria-valuenow')) || 0;
+          if (event.key === 'ArrowLeft') setValue(value - 2);
+          else if (event.key === 'ArrowRight') setValue(value + 2);
+          else if (event.key === 'Home') setValue(0);
+          else if (event.key === 'End') setValue(100);
+          else return;
+          event.preventDefault();
+        });
+
+        container.dataset.compareInitialized = 'true';
+        setValue(50);
+      });
+    }
+
+    function initProcessInteractions() {
+      // Stage 03: Composition Guides Toggle
+      const toggleBtn = document.getElementById('toggleGuidesBtn');
+      const guidesSvg = document.getElementById('compGuidesSvg');
+      if (toggleBtn && guidesSvg) {
+        let visible = false;
+        toggleBtn.addEventListener('click', () => {
+          visible = !visible;
+          guidesSvg.classList.toggle('visible', visible);
+          toggleBtn.textContent = visible ? 'HIDE GUIDES' : 'SHOW COMPOSITION GUIDES';
+        });
+      }
+
+      initImageComparisonSliders();
+    }
+
+    // =========================================================================
+    // FULL-SCREEN LIGHTBOX VIEWER
+    // =========================================================================
+    let lbList = [];
+    let lbIndex = 0;
+    const lightboxEl = document.getElementById('lightbox');
+    const lbImage = document.getElementById('lbImage');
+    const lbCompare = document.getElementById('lbCompare');
+    const lbBeforeImage = document.getElementById('lbBeforeImage');
+    const lbAfterImage = document.getElementById('lbAfterImage');
+    const lbCounter = document.getElementById('lbCounter');
+    const lbPlate = document.getElementById('lbPlate');
+    const lbPrinciple = document.getElementById('lbPrinciple');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbNote = document.getElementById('lbNote');
+
+    function openLightbox(id, list) {
+      lbList = list;
+      lbIndex = Math.max(0, list.findIndex(item => item.id === id));
+      updateLightboxContent();
+      lightboxEl.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateLightboxContent() {
+      const item = lbList[lbIndex];
+      if (!item) return;
+      const pair = EXHIBITION_ASSETS.beforeAfter.find(candidate => candidate.after === item.url);
+      setTimeout(() => {
+        if (pair) {
+          lbCompare.classList.remove('hidden');
+          lbImage.classList.add('hidden');
+          lbBeforeImage.src = pair.before;
+          lbBeforeImage.alt = `${item.title} before editing`;
+          lbAfterImage.src = pair.after;
+          lbAfterImage.alt = `${item.title} after editing`;
+          setImageComparisonSliderValue(lbCompare, 50);
+        } else {
+          lbCompare.classList.add('hidden');
+          lbImage.classList.remove('hidden');
+          lbImage.style.opacity = '0';
+          lbImage.onload = () => { lbImage.style.opacity = '1'; };
+          lbImage.src = item.url;
+          lbImage.alt = item.title;
+        }
+        lbCounter.textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
+        lbPlate.textContent = item.plate;
+        lbPrinciple.textContent = item.principle;
+        lbTitle.textContent = item.title;
+        lbNote.textContent = item.note;
+      }, 140);
+    }
+
+    function nextLightbox() {
+      if (!lbList.length) return;
+      lbIndex = (lbIndex + 1) % lbList.length;
+      updateLightboxContent();
+    }
+
+    function prevLightbox() {
+      if (!lbList.length) return;
+      lbIndex = (lbIndex - 1 + lbList.length) % lbList.length;
+      updateLightboxContent();
+    }
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbNext').addEventListener('click', nextLightbox);
+    document.getElementById('lbPrev').addEventListener('click', prevLightbox);
+
+    // Keyboard Support
+    window.addEventListener('keydown', (e) => {
+      if (!lightboxEl.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.target instanceof Element && e.target.closest('[data-image-compare]')) return;
+      if (e.key === 'ArrowRight') nextLightbox();
+      if (e.key === 'ArrowLeft') prevLightbox();
+    });
+
+    // Touch Swipe Support for Lightbox
+    let touchStartX = 0;
+    let touchStartedOnCompare = false;
+    lightboxEl.addEventListener('touchstart', (e) => {
+      touchStartedOnCompare = e.target instanceof Element && Boolean(e.target.closest('[data-image-compare]'));
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lightboxEl.addEventListener('touchend', (e) => {
+      if (touchStartedOnCompare) {
+        touchStartedOnCompare = false;
+        return;
+      }
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 50) {
+        if (diff < 0) nextLightbox();
+        else prevLightbox();
+      }
+    }, { passive: true });
+
+    // =========================================================================
+    // INTERSECTION OBSERVER FOR CALM REVEALS
+    // =========================================================================
+    function observeReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+      els.forEach(el => observer.observe(el));
+    }
+
+    // =========================================================================
+    // SIX-CHAPTER ROUTER & NAVIGATION STATE
+    // =========================================================================
+    const ROUTES = {
+      'home': {
+        title: 'BEHIND THE FRAME — An Architectural Photography Exhibition by Kyei Mensah Ofori',
+        render: renderHomePage,
+      },
+      'research-concept': {
+        title: 'RESEARCH & CONCEPT — BEHIND THE FRAME | Kyei Mensah Ofori',
+        render: renderResearchPage,
+      },
+      'creative-process': {
+        title: 'CREATIVE PROCESS — BEHIND THE FRAME | Kyei Mensah Ofori',
+        render: renderProcessPage,
+        afterRender: initProcessInteractions,
+      },
+      'gallery': {
+        title: 'GALLERY — BEHIND THE FRAME | Kyei Mensah Ofori',
+        render: renderGalleryPage,
+        afterRender: () => {
+          populateGalleryGrid();
+          initImageComparisonSliders();
+        },
+      },
+      'other-collections': {
+        title: 'OTHER COLLECTIONS — BEHIND THE FRAME | Kyei Mensah Ofori',
+        render: renderOtherCollectionsPage,
+      },
+      'reflections': {
+        title: 'REFLECTIONS — BEHIND THE FRAME | Kyei Mensah Ofori',
+        render: renderReflectionsPage,
+      },
+    };
+
+    function getCurrentRoute() {
+      const hash = window.location.hash.replace('#', '').trim();
+      return ROUTES[hash] ? hash : 'home';
+    }
+
+    function navigateTo(route) {
+      const target = ROUTES[route] ? route : 'home';
+      const app = document.getElementById('app');
+      document.title = ROUTES[target].title;
+
+      // Render active chapter
+      app.innerHTML = ROUTES[target].render();
+      if (ROUTES[target].afterRender) {
+        ROUTES[target].afterRender();
+      }
+
+      // Update active nav links
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isMatch = link.getAttribute('data-route') === target;
+        link.classList.toggle('active', isMatch);
+        link.classList.toggle('text-charcoal', isMatch);
+        link.classList.toggle('text-muted', !isMatch);
+      });
+
+      // Close mobile menu if open
+      closeMobileMenu();
+
+      // Scroll smoothly to top of chapter
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      // Initialize calm scroll reveals
+      observeReveals();
+    }
+
+    // Mobile Menu Controls
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIconOpen = document.getElementById('menuIconOpen');
+    const menuIconClose = document.getElementById('menuIconClose');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      menuIconOpen.classList.remove('hidden');
+      menuIconClose.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      menuIconOpen.classList.toggle('hidden', isHidden);
+      menuIconClose.classList.toggle('hidden', !isHidden);
+      mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Listen for hash changes and initial load
+    window.addEventListener('hashchange', () => navigateTo(getCurrentRoute()));
+    window.addEventListener('DOMContentLoaded', () => navigateTo(getCurrentRoute()));
+  </script>
+</body>
+</html>
