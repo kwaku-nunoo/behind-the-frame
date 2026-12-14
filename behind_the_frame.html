@@ -88,6 +88,28 @@
       overflow-x: hidden;
     }
 
+    #siteHeader {
+      background-color: rgba(255, 248, 234, 0.94);
+      border-bottom-color: var(--hairline);
+      transition: background-color 240ms ease, border-color 240ms ease;
+    }
+
+    #siteHeader.header-on-hero {
+      background-color: rgba(18, 54, 74, 0.22);
+      border-color: transparent;
+    }
+
+    #siteHeader.header-on-hero .text-charcoal,
+    #siteHeader.header-on-hero .text-muted,
+    #siteHeader.header-on-hero .nav-link,
+    #siteHeader.header-on-hero button {
+      color: #FFF8EA;
+    }
+
+    #siteHeader.header-on-hero .nav-link:hover {
+      color: #FFC857;
+    }
+
     /* Delicate Hairline Borders */
     .hairline-b { border-bottom: 1px solid var(--hairline); }
     .hairline-t { border-top: 1px solid var(--hairline); }
@@ -321,7 +343,7 @@
        FIXED EDITORIAL HEADER NAVIGATION
        Exact Labels: HOME | RESEARCH & CONCEPT | CREATIVE PROCESS | GALLERY | OTHER COLLECTIONS | REFLECTIONS
   ===================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-[#FFF8EA]/92 backdrop-blur-md hairline-b">
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-40 bg-[#FFF8EA]/92 backdrop-blur-md hairline-b header-on-hero">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
       <!-- Exhibition Brand Mark -->
       <a href="#home" data-route="home" class="group flex flex-col leading-none focus:outline-none">
@@ -381,7 +403,7 @@
   <!-- =====================================================================
        MAIN EXHIBITION VIEWPORT (Dynamically Renders Active Chapter)
   ===================================================================== -->
-  <main id="app" class="flex-1 pt-20" aria-live="polite"></main>
+  <main id="app" class="flex-1" aria-live="polite"></main>
 
   <!-- =====================================================================
        AUTHOR & COURSE DETAILS
@@ -491,6 +513,54 @@
         title: 'Colour Across the Facade',
         url: 'after 3.jpeg',
         alt: 'Warm yellow KNUST building with repeated balconies, geometric facade panels, and trees',
+      },
+
+      chapterHeroes: {
+        research: {
+          eyebrow: 'CHAPTER II &middot; RESEARCH &amp; CONCEPT',
+          title: 'LIGHT, SHADOW &amp; FRAME',
+          subtitle: 'The ideas behind seeing architecture in a new light.',
+          image: {
+            url: 'after 6.jpeg',
+            alt: 'Black-and-white low-angle view of a curved multi-storey facade',
+          },
+        },
+        process: {
+          eyebrow: 'CHAPTER III &middot; CREATIVE PROCESS',
+          title: 'THE MAKING',
+          subtitle: 'From first observation to the final exhibition plate.',
+          image: {
+            url: 'after 2.jpeg',
+            alt: 'Elevated view of an unfinished building with exposed geometry and construction surfaces',
+          },
+        },
+        gallery: {
+          eyebrow: 'CHAPTER IV &middot; EXHIBITION GALLERY',
+          title: 'THE EXHIBITION',
+          subtitle: 'Six photographs. Six ways of seeing the spaces around us.',
+          image: {
+            url: 'after 5.jpeg',
+            alt: 'Modern geometric building facade with parked cars in the foreground',
+          },
+        },
+        otherCollections: {
+          eyebrow: 'CHAPTER V &middot; ADDITIONAL PHOTOGRAPHS',
+          title: 'OTHER COLLECTIONS',
+          subtitle: 'More moments from KNUST campus and Ayigya.',
+          image: {
+            url: 'others.jpg.jpeg',
+            alt: 'Modern campus building behind a line of trees',
+          },
+        },
+        reflections: {
+          eyebrow: 'CHAPTER VI &middot; REFLECTIONS',
+          title: 'LOOKING BACK',
+          subtitle: 'What architecture taught me about light, patience, and perspective.',
+          image: {
+            url: 'after 1.jpeg',
+            alt: 'Black-and-white campus rooftops seen through a blurred foreground railing',
+          },
+        },
       },
 
       shulmanPortrait: {
@@ -738,6 +808,33 @@
       `;
     }
 
+    function renderChapterHero({ eyebrow, title, subtitle, image }) {
+      return `
+        <section class="relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#12364A] px-6 py-16 text-center md:px-12 md:py-20">
+          <img
+            src="${image.url}"
+            alt="${image.alt.replace(/"/g, '&quot;')}"
+            fetchpriority="high"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-[#12364A]/45" aria-hidden="true"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#12364A]/75 via-transparent to-[#12364A]/35" aria-hidden="true"></div>
+          <div class="relative z-10 w-full max-w-[1100px]">
+            <p class="text-[10px] md:text-xs tracking-[0.24em] uppercase text-[#FFF8EA]/90 mb-6 md:mb-8">
+              ${eyebrow}
+            </p>
+            <h1 class="border-2 md:border-[3px] border-[#FFF8EA]/95 px-5 py-5 md:px-12 md:py-8 font-sans text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-light leading-[1.05] tracking-[0.08em] uppercase text-[#FFF8EA]">
+              ${title}
+            </h1>
+            <p class="font-serif italic text-lg sm:text-xl md:text-2xl text-[#FFF8EA]/95 mt-5 md:mt-7">
+              ${subtitle}
+            </p>
+          </div>
+          <span aria-hidden="true" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-3xl font-light text-[#FFF8EA]/75">&darr;</span>
+        </section>
+      `;
+    }
+
     window.handleImageFallback = function (imgEl, altText) {
       const parent = imgEl.parentElement;
       if (!parent) return;
@@ -759,7 +856,7 @@
 
       return `
         <article class="chapter-view">
-          <section class="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-[#12364A] px-6 pb-12 pt-16 md:px-12 md:pb-16 lg:items-center">
+          <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#12364A] px-6 pb-12 pt-20 md:px-12 md:pb-16 lg:items-center">
             <img src="${hero.url}" alt="${hero.alt}" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-center" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#12364A]/95 via-[#12364A]/75 to-[#12364A]/35 md:bg-gradient-to-r md:from-[#12364A]/95 md:via-[#12364A]/75 md:to-[#12364A]/20" aria-hidden="true"></div>
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_22%,rgba(255,200,87,0.22),transparent_42%)]" aria-hidden="true"></div>
@@ -768,7 +865,7 @@
               <div class="max-w-3xl">
                 <p class="inline-flex items-center gap-2 bg-[#FFC857] px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase text-[#18364A] font-semibold">
                   <span class="h-2 w-2 rounded-full bg-[#C9443D]" aria-hidden="true"></span>
-                  KNUST &middot; AFTER 5 PM
+                  KNUST CAMPUS &amp; AYIGYA &middot; AFTER 5 PM
                 </p>
                 <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-[0.06em] uppercase text-[#FFF8EA] leading-[0.98] mt-7">
                   <span class="block">BEHIND</span>
@@ -843,17 +940,12 @@
 
       return `
         <article class="chapter-view">
-          <!-- Opening Essay Header -->
-          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-16">
+          ${renderChapterHero(EXHIBITION_ASSETS.chapterHeroes.research)}
+
+          <section id="chapter-content" class="max-w-[1280px] mx-auto px-6 md:px-12 py-16 md:py-20">
             <div class="max-w-3xl">
-              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER II &middot; RESEARCH &amp; CONCEPT</p>
-              <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
-                LIGHT, SHADOW &amp; FRAME
-              </h1>
-              <p class="font-serif italic text-xl md:text-2xl text-muted mt-6 leading-relaxed">
-                Understanding the vision behind the frame.
-              </p>
-              <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light mt-8 max-w-2xl">
+              <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-4">THE ART OF SEEING</p>
+              <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
                 Architectural photography is not merely the documentation of stone, concrete, and glass. It is an act of interpretation. By observing how light travels across a facade, how shadow defines volume, and how the edges of the viewfinder hold space together, a photograph reveals the quiet character of a structure beyond its everyday appearance.
               </p>
             </div>
@@ -975,20 +1067,9 @@
 
       return `
         <article class="chapter-view">
-          <!-- Page Header -->
-          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-16">
-            <div class="max-w-3xl">
-              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER III &middot; CREATIVE PROCESS</p>
-              <h1 class="font-serif text-3xl sm:text-4xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
-                BEHIND THE CREATION OF EACH PHOTOGRAPH
-              </h1>
-              <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light mt-6 max-w-2xl">
-                A visual sequence tracing how an architectural photograph evolves—from initial quiet observation to the final exhibition plate.
-              </p>
-            </div>
-          </section>
+          ${renderChapterHero(EXHIBITION_ASSETS.chapterHeroes.process)}
 
-          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-12 md:pb-16 reveal">
+          <section id="chapter-content" class="max-w-[1280px] mx-auto px-6 md:px-12 pt-12 pb-12 md:pb-16 reveal">
             <div class="hairline-t hairline-b bg-[#FFE3A1] px-6 md:px-8 py-7 md:py-8">
               <h2 class="font-serif text-2xl md:text-3xl font-light tracking-[0.04em] text-charcoal">
                 MATERIALS AND EQUIPMENT
@@ -1004,7 +1085,7 @@
                 </div>
                 <div>
                   <dt class="text-[10px] tracking-[0.2em] uppercase text-earth">Location</dt>
-                  <dd class="text-sm text-charcoal mt-1">KNUST campus</dd>
+                  <dd class="text-sm text-charcoal mt-1">KNUST campus and Ayigya</dd>
                 </div>
                 <div>
                   <dt class="text-[10px] tracking-[0.2em] uppercase text-earth">Image orientation</dt>
@@ -1228,20 +1309,10 @@
     function renderGalleryPage() {
       return `
         <article class="chapter-view">
-          <!-- Gallery Header -->
-          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-10">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-              <div>
-                <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-4">CHAPTER IV &middot; EXHIBITION GALLERY</p>
-                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal">
-                  THE EXHIBITION
-                </h1>
-              </div>
-              <p class="font-serif italic text-lg md:text-xl text-earth max-w-md">
-                Every frame has another story.
-              </p>
-            </div>
-            <p id="galleryInstruction" class="inline-flex items-center gap-2 mt-7 bg-[#FFC857] px-4 py-3 text-xs md:text-sm font-semibold tracking-[0.08em] text-[#18364A]">
+          ${renderChapterHero(EXHIBITION_ASSETS.chapterHeroes.gallery)}
+
+          <section id="chapter-content" class="max-w-[1440px] mx-auto px-6 md:px-12 pt-10 md:pt-14">
+            <p id="galleryInstruction" class="inline-flex items-center gap-2 bg-[#FFC857] px-4 py-3 text-xs md:text-sm font-semibold tracking-[0.08em] text-[#18364A]">
               <span aria-hidden="true">01</span>
               TAP OR CLICK ANY PHOTO TO REVEAL ITS BEFORE &amp; AFTER SLIDER
             </p>
@@ -1324,17 +1395,9 @@
 
       return `
         <article class="chapter-view">
-          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-10">
-            <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-4">CHAPTER V &middot; ADDITIONAL PHOTOGRAPHS</p>
-            <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal">
-              OTHER COLLECTIONS
-            </h1>
-            <p class="font-serif italic text-lg md:text-xl text-muted mt-6 leading-relaxed max-w-2xl">
-              More views of campus life, architecture and the spaces around them.
-            </p>
-          </section>
+          ${renderChapterHero(EXHIBITION_ASSETS.chapterHeroes.otherCollections)}
 
-          <section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+          <section id="chapter-content" class="max-w-[1280px] mx-auto px-6 md:px-12 pt-12 pb-16 md:pb-24">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
               ${collectionsHtml}
             </div>
@@ -1355,20 +1418,9 @@
     function renderReflectionsPage() {
       return `
         <article class="chapter-view">
-          <!-- Reflections Header -->
-          <section class="max-w-[1160px] mx-auto px-6 md:px-12 pt-16 md:pt-24 pb-12">
-            <div class="max-w-3xl">
-              <p class="text-[10px] tracking-[0.26em] uppercase text-muted mb-5">CHAPTER VI &middot; REFLECTIONS</p>
-              <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.06em] text-charcoal leading-[1.12]">
-                LEARNING TO SEE DIFFERENTLY
-              </h1>
-              <p class="font-serif italic text-xl md:text-2xl text-muted mt-6 leading-relaxed">
-                What this project taught me about architecture, observation, and perspective.
-              </p>
-            </div>
-          </section>
+          ${renderChapterHero(EXHIBITION_ASSETS.chapterHeroes.reflections)}
 
-          <section class="max-w-[1160px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
+          <section id="chapter-content" class="max-w-[1160px] mx-auto px-6 md:px-12 pt-12 pb-16 md:pb-24">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
               <div class="lg:col-span-4">
                 <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">THE EXPERIENCE</p>
@@ -1700,6 +1752,16 @@
       },
     };
 
+    const siteHeader = document.getElementById('siteHeader');
+
+    function updateHeaderAppearance() {
+      const hero = document.querySelector('#app article > section');
+      const isOverHero = Boolean(hero && hero.getBoundingClientRect().bottom > siteHeader.offsetHeight);
+      siteHeader.classList.toggle('header-on-hero', isOverHero);
+    }
+
+    window.addEventListener('scroll', updateHeaderAppearance, { passive: true });
+
     function getCurrentRoute() {
       const hash = window.location.hash.replace('#', '').trim();
       return ROUTES[hash] ? hash : 'home';
@@ -1729,6 +1791,7 @@
 
       // Scroll smoothly to top of chapter
       window.scrollTo({ top: 0, behavior: 'instant' });
+      updateHeaderAppearance();
 
       // Initialize calm scroll reveals
       observeReveals();
