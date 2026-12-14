@@ -18,13 +18,14 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#F5F1E8',
-            cream: '#EFEADF',
-            paper: '#E7E0D2',
-            charcoal: '#1B1A18',
-            muted: '#6B665E',
-            earth: '#6E5845',
-            gallerydark: '#141311',
+            ivory: '#F7F1E3',
+            cream: '#E5EEE7',
+            paper: '#F2E2BD',
+            charcoal: '#24332F',
+            muted: '#63706A',
+            earth: '#B65C3A',
+            saffron: '#D99A2B',
+            gallerydark: '#173B39',
           },
           fontFamily: {
             serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
@@ -37,14 +38,15 @@
 
   <style>
     :root {
-      --bg-ivory: #F5F1E8;
-      --bg-cream: #EFEADF;
-      --bg-paper: #E7E0D2;
-      --ink-charcoal: #1B1A18;
-      --ink-muted: #6B665E;
-      --accent-earth: #6E5845;
-      --hairline: rgba(27, 26, 24, 0.13);
-      --gallery-dark: #141311;
+      --bg-ivory: #F7F1E3;
+      --bg-cream: #E5EEE7;
+      --bg-paper: #F2E2BD;
+      --ink-charcoal: #24332F;
+      --ink-muted: #63706A;
+      --accent-earth: #B65C3A;
+      --accent-saffron: #D99A2B;
+      --hairline: rgba(36, 51, 47, 0.16);
+      --gallery-dark: #173B39;
       --font-display: 'Libre Caslon Text', Georgia, serif;
       --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
     }
@@ -144,7 +146,7 @@
       bottom: 0;
       width: 100%;
       height: 1px;
-      background-color: var(--ink-charcoal);
+      background-color: var(--accent-earth);
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -181,7 +183,7 @@
       padding: 1.25rem;
       background: var(--bg-ivory);
       border-left: 1px solid var(--hairline);
-      box-shadow: -12px 0 32px rgba(27, 26, 24, 0.08);
+      box-shadow: -12px 0 32px rgba(36, 51, 47, 0.12);
       transform: translateX(100%);
       visibility: hidden;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -254,7 +256,7 @@
       bottom: 0;
       left: 50%;
       width: 1px;
-      background-color: rgba(245, 241, 232, 0.85);
+      background-color: rgba(247, 241, 227, 0.9);
       pointer-events: none;
     }
     .tonal-handle {
@@ -265,8 +267,8 @@
       width: 38px;
       height: 38px;
       border-radius: 9999px;
-      background-color: rgba(245, 241, 232, 0.92);
-      border: 1px solid rgba(27, 26, 24, 0.25);
+      background-color: rgba(247, 241, 227, 0.95);
+      border: 1px solid rgba(36, 51, 47, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -307,13 +309,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#E7E0D2] selection:text-[#1B1A18]">
+<body class="min-h-screen flex flex-col selection:bg-[#F2E2BD] selection:text-[#24332F]">
 
   <!-- =====================================================================
        FIXED EDITORIAL HEADER NAVIGATION
        Exact Labels: HOME | RESEARCH & CONCEPT | CREATIVE PROCESS | GALLERY | OTHER COLLECTIONS | REFLECTIONS
   ===================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-[#F5F1E8]/92 backdrop-blur-md hairline-b">
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#F7F1E3]/92 backdrop-blur-md hairline-b">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
       <!-- Exhibition Brand Mark -->
       <a href="#home" data-route="home" class="group flex flex-col leading-none focus:outline-none">
@@ -378,7 +380,7 @@
   <!-- =====================================================================
        AUTHOR & COURSE DETAILS
   ===================================================================== -->
-  <footer class="mt-20 hairline-t bg-[#EFEADF]/60">
+  <footer class="mt-20 hairline-t bg-[#E5EEE7]/80">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-8 md:py-10 text-center">
       <div class="space-y-2 text-[10px] md:text-xs tracking-[0.14em] uppercase text-muted">
         <p class="font-medium text-charcoal">KYEI MENSAH OFORI &mdash; 1089425</p>
@@ -722,7 +724,7 @@
         <a
           href="${href}"
           data-route="${route}"
-          class="group inline-flex items-center justify-between gap-8 px-6 py-4 min-w-[250px] bg-[#2447A8] text-white border border-[#2447A8] shadow-[0_10px_30px_rgba(36,71,168,0.18)] text-xs tracking-[0.18em] uppercase transition-all duration-300 hover:bg-[#173786] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2447A8] focus-visible:ring-offset-2"
+          class="group inline-flex items-center justify-between gap-8 px-6 py-4 min-w-[250px] bg-[#B65C3A] text-white border border-[#B65C3A] shadow-[0_10px_30px_rgba(182,92,58,0.22)] text-xs tracking-[0.18em] uppercase transition-all duration-300 hover:bg-[#94472E] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B65C3A] focus-visible:ring-offset-2"
         >
           <span>${label}</span>
           <span class="text-lg transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
@@ -759,9 +761,9 @@
                 </p>
                 <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-light tracking-[0.08em] uppercase text-charcoal leading-[1.05]">
                   <span class="block">BEHIND</span>
-                  <span class="block whitespace-nowrap">THE FRAME</span>
+                  <span class="block whitespace-nowrap text-earth">THE FRAME</span>
                 </h1>
-                <p class="font-serif italic text-xl md:text-2xl text-muted font-light mt-7">
+                <p class="font-serif italic text-xl md:text-2xl text-earth font-light mt-7">
                   “What happens when the people leave?”
                 </p>
                 <p class="text-sm md:text-base leading-relaxed text-charcoal/75 mt-4 max-w-md">
@@ -848,7 +850,7 @@
           </section>
 
           <!-- Dedicated Editorial Feature: THE PHILOSOPHY OF SEEING (Julius Shulman) -->
-          <section class="bg-[#EFEADF] hairline-t hairline-b py-20 md:py-28">
+          <section class="bg-[#E5EEE7] hairline-t hairline-b py-20 md:py-28">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 hairline-b mb-14 reveal">
                 <div>
@@ -863,7 +865,7 @@
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <!-- Archival Portrait Plate -->
                 <figure class="lg:col-span-4 reveal">
-                  <div class="p-3 bg-[#E7E0D2] hairline-all">
+                  <div class="p-3 bg-[#F2E2BD] hairline-all">
                     <div class="plate-frame aspect-[4/5]">
                       ${renderPlateImage(shulman.url, shulman.alt, 'archival-mono')}
                     </div>
@@ -883,7 +885,7 @@
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <blockquote class="bg-[#F5F1E8]/80 p-6 md:p-8 border-t-2 border-earth/70">
+                    <blockquote class="bg-[#F7F1E3]/90 p-6 md:p-8 border-t-2 border-saffron">
                       <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">01 &middot; LIGHT &amp; SHADOW</p>
                       <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
                         "Shadows have always been sources of mystery, vagueness, drama and dimension."
@@ -896,7 +898,7 @@
                       </p>
                     </blockquote>
 
-                    <blockquote class="bg-[#F5F1E8]/80 p-6 md:p-8 border-t-2 border-earth/70">
+                    <blockquote class="bg-[#F7F1E3]/90 p-6 md:p-8 border-t-2 border-saffron">
                       <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">02 &middot; COMPOSITION</p>
                       <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
                         "Watch the edges."
@@ -977,7 +979,7 @@
           </section>
 
           <section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-12 md:pb-16 reveal">
-            <div class="hairline-t hairline-b bg-[#EFEADF]/60 px-6 md:px-8 py-7 md:py-8">
+            <div class="hairline-t hairline-b bg-[#E5EEE7]/80 px-6 md:px-8 py-7 md:py-8">
               <h2 class="font-serif text-2xl md:text-3xl font-light tracking-[0.04em] text-charcoal">
                 MATERIALS AND EQUIPMENT
               </h2>
@@ -1036,7 +1038,7 @@
           </section>
 
           <!-- STAGE 02 — FINDING THE LIGHT (Side-by-Side Comparison) -->
-          <section class="bg-[#EFEADF] hairline-t hairline-b py-16 md:py-24 reveal">
+          <section class="bg-[#E5EEE7] hairline-t hairline-b py-16 md:py-24 reveal">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
                 <div class="lg:col-span-5">
@@ -1076,7 +1078,7 @@
                   Arranging leading lines, framing boundaries, balance, and negative space so every edge of the photograph carries intention.
                 </p>
               </div>
-              <button id="toggleGuidesBtn" type="button" class="self-start md:self-end px-5 py-2.5 hairline-all text-[10px] tracking-[0.22em] uppercase text-charcoal hover:bg-[#E7E0D2] transition-colors">
+              <button id="toggleGuidesBtn" type="button" class="self-start md:self-end px-5 py-2.5 hairline-all text-[10px] tracking-[0.22em] uppercase text-charcoal hover:bg-[#F2E2BD] transition-colors">
                 SHOW COMPOSITION GUIDES
               </button>
             </div>
@@ -1141,7 +1143,7 @@
           </section>
 
           <!-- STAGE 05 — COLOUR & TONE (Interactive Before/After Slider) -->
-          <section class="bg-[#EFEADF] hairline-t hairline-b py-16 md:py-24 reveal">
+          <section class="bg-[#E5EEE7] hairline-t hairline-b py-16 md:py-24 reveal">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
                 <div class="lg:col-span-5">
