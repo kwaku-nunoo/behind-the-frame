@@ -486,7 +486,6 @@
         title: 'Rooftops Beyond the Rail',
         url: 'after 1.jpeg',
         alt: 'Black-and-white campus rooftops seen through a blurred foreground railing',
-        caption: 'A Monochrome Study of Campus Architecture',
       },
 
       shulmanPortrait: {
@@ -755,76 +754,59 @@
 
       return `
         <article class="chapter-view">
-          <!-- Exhibition Title & Identity -->
-          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-14 md:pt-20 pb-12 md:pb-16 text-center">
-            <p class="text-[10px] md:text-[11px] tracking-[0.28em] uppercase text-muted mb-6">
-              EXHIBITION CATALOGUE &middot; LIGHT, SHADOW &amp; FRAME
-            </p>
-            <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl font-light tracking-[0.12em] uppercase text-charcoal leading-[1.05]">
-              BEHIND THE FRAME
-            </h1>
-            <p class="text-[11px] md:text-xs tracking-[0.26em] uppercase text-earth mt-5">
-              AN ARCHITECTURAL PHOTOGRAPHY EXHIBITION
-            </p>
-            <p class="text-xs md:text-sm tracking-[0.24em] uppercase text-charcoal mt-3 font-medium">
-              KYEI MENSAH OFORI
-            </p>
-            <div class="w-10 h-px bg-charcoal/25 mx-auto my-7"></div>
-            <p class="font-serif italic text-xl md:text-2xl text-muted font-light">
-              "What happens when the people leave?"
-            </p>
-          </section>
-
-          <!-- Monumental Hero Architectural Plate -->
-          <section class="max-w-[1380px] mx-auto px-6 md:px-12 pb-16 md:pb-24">
-            <figure class="reveal">
-              <div class="plate-frame aspect-[16/10] md:aspect-[16/9] w-full">
-                ${renderPlateImage(hero.url, hero.alt, '', true)}
-              </div>
-              <figcaption class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-[10px] tracking-[0.22em] uppercase text-muted">
-                <span>${hero.plate} &mdash; ${hero.title}</span>
-                <span>${hero.caption}</span>
-              </figcaption>
-            </figure>
-          </section>
-
-          <!-- Minimal Curatorial Opening Note -->
-          <section class="max-w-2xl mx-auto px-6 py-12 md:py-20 text-center reveal">
-            <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">MID-SEMESTER PROJECT &middot; KNUST AFTER 5 PM</p>
-            <p class="font-serif text-2xl md:text-3xl leading-[1.55] text-charcoal font-light">
-              When activity fades and the campus grows quiet, architecture comes into sharper focus.
-            </p>
-          </section>
-
-          <!-- Curatorial Introduction -->
-          <section class="max-w-[1380px] mx-auto px-6 md:px-12 py-12 md:py-20 hairline-t reveal">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-              <div class="lg:col-span-4">
-                <p class="text-[10px] tracking-[0.26em] uppercase text-earth mb-5">ABOUT THE EXHIBITION</p>
-                <h2 class="font-serif text-4xl md:text-5xl leading-[1.12] font-light text-charcoal">
-                  When the day fades.
-                </h2>
-              </div>
-              <div class="lg:col-span-8 lg:pl-8">
-                <p class="font-serif text-2xl md:text-3xl leading-[1.55] text-charcoal font-light mb-8">
-                  Created by Kyei Mensah Ofori, a second-year Communication Design student at <a href="https://www.knust.edu.gh/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 decoration-charcoal/30 hover:decoration-charcoal transition-colors">Kwame Nkrumah University of Science and Technology</a>, <em>Behind the Frame</em> examines campus architecture and its changing atmosphere after 5 p.m.
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-12 md:pt-16 pb-12 md:pb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14 items-center">
+              <div class="lg:col-span-5 text-left">
+                <p class="text-[10px] md:text-[11px] tracking-[0.26em] uppercase text-earth mb-5">
+                  KNUST &middot; MID-SEMESTER PROJECT
                 </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 text-sm leading-[1.85] text-charcoal/80 font-light">
-                  <p>
-                    Through photographs of campus residences, an unfinished structure and their surroundings, I explore how light, shadow, framing and perspective shape our experience of architecture.
-                  </p>
-                  <p>
-                    The exhibition brings together research, process work and final images, with original and edited photographs shown side by side. Together, they reveal the choices behind each frame.
-                  </p>
-                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-light tracking-[0.08em] uppercase text-charcoal leading-[1.05]">
+                  <span class="block">BEHIND</span>
+                  <span class="block whitespace-nowrap">THE FRAME</span>
+                </h1>
+                <p class="font-serif italic text-xl md:text-2xl text-muted font-light mt-7">
+                  “What happens when the people leave?”
+                </p>
+                <p class="text-sm md:text-base leading-relaxed text-charcoal/75 mt-4 max-w-md">
+                  After 5 p.m., the familiar shifts. Follow the light and shadow; each frame reveals what the busy day left unseen.
+                </p>
+                <div class="w-10 h-px bg-charcoal/25 mt-7 mb-5"></div>
+                <p class="text-xs tracking-[0.2em] uppercase text-charcoal font-medium">
+                  KYEI MENSAH OFORI
+                </p>
+                <p class="text-[10px] tracking-[0.18em] uppercase text-muted mt-2">
+                  COMMUNICATION DESIGN &middot; YEAR 2
+                </p>
               </div>
+
+              <figure class="lg:col-span-7 reveal">
+                <div class="plate-frame aspect-[16/10] md:aspect-[16/9] w-full">
+                  ${renderPlateImage(hero.url, hero.alt, '', true)}
+                </div>
+                <figcaption class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-[10px] tracking-[0.2em] uppercase text-muted">
+                  <span>${hero.plate} &mdash; ${hero.title}</span>
+                </figcaption>
+              </figure>
             </div>
           </section>
 
-          <!-- Continue to the First Chapter -->
-          <section class="max-w-[1380px] mx-auto px-6 md:px-12 pt-10 pb-8 reveal">
-            <div class="hairline-t pt-12 flex justify-end">
-              ${renderChapterCta('#research-concept', 'research-concept', 'START THE EXHIBITION')}
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-4 pb-12 md:pb-20">
+            <div class="hairline-t hairline-b py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 items-center">
+              <div class="md:col-span-3">
+                <p class="text-[10px] tracking-[0.24em] uppercase text-earth">THE PROJECT</p>
+                <p class="text-[10px] tracking-[0.18em] uppercase text-muted mt-2">AFTER 5 PM</p>
+              </div>
+              <div class="md:col-span-6">
+                <h2 class="font-serif text-2xl md:text-3xl leading-tight font-light text-charcoal">
+                  A quieter side of campus.
+                </h2>
+                <p class="text-sm md:text-base leading-relaxed text-charcoal/80 font-light mt-3">
+                  Explore the research, creative choices, and original-to-edited comparisons behind each frame.
+                </p>
+              </div>
+              <div class="md:col-span-3 md:flex md:justify-end md:pl-4">
+                ${renderChapterCta('#research-concept', 'research-concept', 'EXPLORE THE EXHIBITION')}
+              </div>
             </div>
           </section>
         </article>
