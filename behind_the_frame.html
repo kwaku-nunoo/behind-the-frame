@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BEHIND THE FRAME 🎥</title>
+  <title>BEHIND THE FRAME — Architectural Photography by Kyei Mensah Ofori</title>
   <meta name="description" content="BEHIND THE FRAME — An architectural photography project by Kyei Mensah Ofori, exploring light, shadow and buildings at KNUST." />
 
   <!-- Google Fonts: Libre Caslon Text (Editorial Serif) & Manrope (Modern Sans-Serif) -->
@@ -202,31 +202,6 @@
       }
     }
 
-    /* Editorial Filter Button */
-    .filter-btn {
-      position: relative;
-      padding-bottom: 4px;
-      transition: color 0.3s ease;
-    }
-    .filter-btn::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 1px;
-      background-color: var(--accent-earth);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .filter-btn.active {
-      color: var(--ink-charcoal);
-    }
-    .filter-btn.active::after {
-      transform: scaleX(1);
-    }
-
     /* Editorial Masonry Columns for Gallery */
     .gallery-masonry {
       column-count: 1;
@@ -361,7 +336,7 @@
       </nav>
 
       <!-- Mobile Menu Toggle -->
-      <button id="mobileMenuBtn" aria-label="Open Exhibition Menu" aria-controls="mobileMenu" aria-expanded="false" class="xl:hidden p-2 -mr-2 text-charcoal focus:outline-none">
+      <button id="mobileMenuBtn" aria-label="Open Exhibition Menu" aria-controls="mobileMenu" aria-expanded="false" class="xl:hidden p-2 -mr-2 text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal">
         <span id="menuIconOpen" class="block" aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
             <line x1="3" y1="8" x2="21" y2="8" />
@@ -381,7 +356,7 @@
 
   <!-- Mobile Editorial Drawer -->
   <div id="mobileMenuBackdrop" class="mobile-menu-backdrop xl:hidden" aria-hidden="true"></div>
-  <aside id="mobileMenu" class="mobile-drawer xl:hidden" aria-label="Exhibition navigation" aria-hidden="true">
+  <aside id="mobileMenu" class="mobile-drawer xl:hidden" aria-label="Exhibition navigation" aria-hidden="true" inert>
   <div class="mb-5">
       <p class="text-[10px] tracking-[0.24em] uppercase text-muted">CHAPTERS</p>
     </div>
@@ -423,11 +398,11 @@
   <!-- =====================================================================
        FULL-SCREEN MUSEUM LIGHTBOX VIEWER
   ===================================================================== -->
-  <div id="lightbox" class="lightbox-overlay fixed inset-0 z-50 flex flex-col justify-between p-5 md:p-10" role="dialog" aria-modal="true" aria-label="Photograph Viewer">
+  <div id="lightbox" class="lightbox-overlay fixed inset-0 z-50 flex flex-col justify-between p-5 md:p-10" role="dialog" aria-modal="true" aria-label="Photograph Viewer" aria-hidden="true" inert>
     <!-- Top Bar -->
     <div class="flex items-center justify-between text-[#F5F1E8]/80">
       <span id="lbCounter" class="text-[11px] tracking-[0.25em] uppercase font-sans">01 / 06</span>
-      <button id="lbClose" aria-label="Close Viewer" class="p-2 text-[#F5F1E8]/80 hover:text-[#F5F1E8] transition-colors flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase">
+      <button id="lbClose" aria-label="Close Viewer" class="p-2 text-[#F5F1E8]/80 hover:text-[#F5F1E8] transition-colors flex items-center gap-2 text-[11px] tracking-[0.22em] uppercase focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F5F1E8]">
         <span class="hidden sm:inline">CLOSE</span>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25">
           <line x1="5" y1="5" x2="19" y2="19" />
@@ -495,7 +470,7 @@
   <!-- =====================================================================
        EXHIBITION APPLICATION SCRIPT
        1. CENTRALIZED PHOTOGRAPHY ASSETS (`EXHIBITION_ASSETS`)
-       2. FIVE CONNECTED CHAPTER TEMPLATES
+       2. SIX CONNECTED CHAPTER TEMPLATES
        3. ROUTING, INTERACTIONS, COMPOSITION GUIDES, TONAL SLIDER & LIGHTBOX
   ===================================================================== -->
   <script>
@@ -508,38 +483,11 @@
     const EXHIBITION_ASSETS = {
       hero: {
         plate: 'PLATE 00',
-        title: 'Threshold of Afternoon Light',
+        title: 'Rooftops Beyond the Rail',
         url: 'after 1.jpeg',
-        alt: 'Architectural interior bathed in dramatic diagonal light and shadow',
-        caption: 'Light, Shadow & Frame — Opening Exhibition Plate',
+        alt: 'Black-and-white campus rooftops seen through a blurred foreground railing',
+        caption: 'A Monochrome Study of Campus Architecture',
       },
-
-      homeTriptych: [
-        {
-          plate: 'PLATE I',
-          principle: 'LIGHT & SHADOW',
-          title: 'Monolith in Afternoon Sun',
-          aspect: 'aspect-[4/5]',
-          url: 'after 2.jpeg',
-          alt: 'Minimalist concrete architectural facade with sharp geometric shadow',
-        },
-        {
-          plate: 'PLATE VII',
-          principle: 'REPETITION',
-          title: 'Rhythm of Structural Fins',
-          aspect: 'aspect-[3/2]',
-          url: 'after 3.jpeg',
-          alt: 'Repeated architectural facade lines creating geometric rhythm',
-        },
-        {
-          plate: 'PLATE X',
-          principle: 'FRAMING',
-          title: 'Passage Through the Arch',
-          aspect: 'aspect-[4/5]',
-          url: 'after 5.jpeg',
-          alt: 'Architectural opening framing layered space and daylight',
-        },
-      ],
 
       shulmanPortrait: {
         url: 'Julius Shulman.jpeg',
@@ -550,57 +498,33 @@
       principles: [
         {
           num: '01',
-          id: 'LIGHT & SHADOW',
           title: 'LIGHT & SHADOW',
           explanation: 'Light reveals form; shadow adds depth and drama.',
-          url: 'after 4.jpeg',
-          alt: 'Dramatic architectural light and shadow across concrete geometry',
-          aspect: 'aspect-[4/5]',
         },
         {
           num: '02',
-          id: 'LEADING LINES',
           title: 'LEADING LINES',
           explanation: 'Lines guide the eye through the photograph.',
-          url: 'after 6.jpeg',
-          alt: 'Architectural staircase and corridor creating strong leading lines',
-          aspect: 'aspect-[3/2]',
         },
         {
           num: '03',
-          id: 'REPETITION',
           title: 'REPETITION',
           explanation: 'Repeated forms create rhythm and visual order.',
-          url: 'after 1.jpeg',
-          alt: 'Repeated geometric windows and architectural fins',
-          aspect: 'aspect-[4/5]',
         },
         {
           num: '04',
-          id: 'FRAMING',
           title: 'FRAMING',
           explanation: 'Surrounding shapes draw focus to the subject.',
-          url: 'after 2.jpeg',
-          alt: 'Architectural archway framing an interior view',
-          aspect: 'aspect-[3/2]',
         },
         {
           num: '05',
-          id: 'PERSPECTIVE',
           title: 'PERSPECTIVE',
           explanation: 'A new viewpoint changes how a building feels.',
-          url: 'after 3.jpeg',
-          alt: 'Low-angle architectural perspective looking up at geometric structure',
-          aspect: 'aspect-[4/5]',
         },
         {
           num: '06',
-          id: 'COLOUR & CONTRAST',
           title: 'COLOUR & CONTRAST',
           explanation: 'Colour and tone shape the photograph’s mood.',
-          url: 'after 5.jpeg',
-          alt: 'Warm sunlight contrasting with cool neutral architectural shadows',
-          aspect: 'aspect-[3/2]',
         },
       ],
 
@@ -608,59 +532,61 @@
         stage1ContactSheet: [
           {
             label: 'STUDY 01A',
-            caption: 'Surface and joint details revealed in close observation',
+            caption: 'An elevated view shows a walled building, palm-lined grounds, and surrounding rooftops.',
             url: 'after 4.jpeg',
-            alt: 'Architectural concrete surface detail',
+            alt: 'Elevated view of a walled building, palm-lined grounds, and surrounding rooftops',
           },
           {
             label: 'STUDY 01B',
-            caption: 'Edges and openings establish the frame',
+            caption: 'A curved facade and repeated openings guide the eye across the structure.',
             url: 'after 6.jpeg',
-            alt: 'Geometric architectural corner detail',
+            alt: 'Black-and-white low-angle view of a curved multi-storey facade',
           },
           {
             label: 'STUDY 01C',
-            caption: 'Repeated elements create a sense of structural rhythm',
+            caption: 'A blurred railing layers the foreground with a monochrome rooftop view.',
             url: 'after 1.jpeg',
-            alt: 'Architectural facade pattern fragment',
+            alt: 'Black-and-white campus rooftops seen through a blurred railing',
           },
         ],
         stage2Light: [
           {
-            label: 'EXPOSURE A · DIFFUSE LIGHT',
-            caption: 'Soft illumination revealing subtle surface tones',
+            label: 'LIGHT STUDY A · OPEN STRUCTURE',
+            caption: 'Warm daylight reveals the open geometry of a building under construction.',
             url: 'after 2.jpeg',
-            alt: 'Architecture under soft diffused daylight',
+            alt: 'Elevated view of an unfinished building in warm daylight',
           },
           {
             label: 'EXPOSURE B · DIRECTIONAL SHADOW',
-            caption: 'Raking sunlight carving depth and contrast',
+            caption: 'Directional light and shadow define the facade’s geometric planes.',
             url: 'after 3.jpeg',
-            alt: 'Architecture under sharp directional sunlight and shadow',
+            alt: 'Yellow geometric campus facade in direct sunlight',
           },
         ],
         stage3Composition: {
           url: 'after 5.jpeg',
-          alt: 'Architectural composition study showing leading lines and edge framing',
+          alt: 'Modern campus facade with horizontal geometry and parked cars in the foreground',
           caption: 'Composition Study — Toggle the overlay to inspect leading lines, framing boundaries, and negative space.',
         },
         stage4Perspective: [
           {
             label: 'PERSPECTIVE A · LOW-ANGLE SCALE',
-            caption: 'A low viewpoint emphasizes vertical scale and architectural weight',
-            url: 'after 4.jpeg',
-            alt: 'Low-angle upward architectural perspective',
+            caption: 'A low viewpoint emphasizes the building’s sweeping curves and height.',
+            url: 'after 6.jpeg',
+            alt: 'Black-and-white low-angle view of a curved multi-storey building',
           },
           {
-            label: 'PERSPECTIVE B · DIAGONAL DEPTH',
-            caption: 'A diagonal viewpoint reveals spatial recession',
-            url: 'after 6.jpeg',
-            alt: 'Diagonal architectural perspective showing depth',
+            label: 'PERSPECTIVE B · LAYERED DEPTH',
+            caption: 'The elevated viewpoint layers the building, wall, and surrounding rooftops.',
+            url: 'after 4.jpeg',
+            alt: 'Elevated view of a walled building and surrounding rooftops',
           },
         ],
         stage5Tone: {
-          url: 'after 1.jpeg',
-          alt: 'Architectural tonal comparison between natural colour and refined monochrome contrast',
+          before: 'assets/before-1.jpeg',
+          after: 'after 1.jpeg',
+          beforeAlt: 'Original colour photograph of campus rooftops seen through a foreground railing',
+          afterAlt: 'Edited monochrome photograph of campus rooftops seen through a foreground railing',
         },
         stage6Final: {
           plate: 'FINAL PLATE · EXHIBITION SELECTION',
@@ -716,6 +642,7 @@
           title: 'Rooftops Beyond the Rail',
           aspect: 'aspect-[4/3]',
           url: 'after 1.jpeg',
+          alt: 'Black-and-white campus rooftops seen through a blurred foreground railing',
           note: 'A black-and-white view across nearby rooftops, framed by the soft blur of a railing in the foreground.',
         },
         {
@@ -725,6 +652,7 @@
           title: 'An Unfinished Structure',
           aspect: 'aspect-[4/3]',
           url: 'after 2.jpeg',
+          alt: 'Elevated view of an unfinished building with exposed geometry and construction surfaces',
           note: 'An elevated view reveals the open geometry and unfinished surfaces of a building under construction.',
         },
         {
@@ -734,34 +662,38 @@
           title: 'Colour Across the Facade',
           aspect: 'aspect-[4/3]',
           url: 'after 3.jpeg',
+          alt: 'Yellow campus building with repeated balconies and geometric facade panels',
           note: 'Bold yellow forms and repeated balconies give this campus building a strong visual rhythm.',
         },
         {
           id: 4,
           plate: 'PLATE IV',
           principle: 'FRAMING',
-          title: 'The Building and the Street',
+          title: 'A View Beyond the Wall',
           aspect: 'aspect-[4/3]',
           url: 'after 4.jpeg',
-          note: 'A modern facade rises behind parked cars, bringing the surrounding street into the composition.',
+          alt: 'Elevated view of a walled building, palm-lined grounds, and surrounding rooftops',
+          note: 'A high viewpoint layers the walled building, palm-lined grounds, and surrounding rooftops.',
         },
         {
           id: 5,
           plate: 'PLATE V',
           principle: 'COLOUR & CONTRAST',
-          title: 'Geometric School Facade',
+          title: 'Geometric Facade in Warm Light',
           aspect: 'aspect-[4/3]',
           url: 'after 5.jpeg',
-          note: 'Large geometric colour blocks and repeating windows shape the character of this institutional building.',
+          alt: 'Modern geometric building facade with parked cars in the foreground',
+          note: 'Geometric colour blocks, glass panels, and parked cars create a layered streetside composition.',
         },
         {
           id: 6,
           plate: 'PLATE VI',
           principle: 'LEADING LINES',
-          title: 'Residence in the Afternoon',
+          title: 'Curved Lines in Monochrome',
           aspect: 'aspect-[4/3]',
           url: 'after 6.jpeg',
-          note: 'A broad view of a residence and its grounds, with the approach and surrounding lines leading toward the building.',
+          alt: 'Black-and-white low-angle view of a curved multi-storey facade',
+          note: 'A low-angle monochrome view emphasizes the sweeping curves and layered structure of the facade.',
         },
       ],
 
@@ -1209,26 +1141,25 @@
                 </div>
                 <div class="lg:col-span-7">
                   <p class="text-sm md:text-[15px] leading-[1.85] text-charcoal/85 font-light">
-                    Refining exposure, contrast, and tonal mood. Drag the divider across the plate to compare natural architectural colour against a restrained high-contrast monochrome treatment.
+                    Refining exposure, contrast, and tonal mood. Drag the divider to compare the original colour photograph with its edited monochrome version.
                   </p>
                 </div>
               </div>
 
               <div id="tonalCompare" class="tonal-compare plate-frame aspect-[16/10] w-full" data-image-compare role="slider" tabindex="0" aria-label="Before and after tonal comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-                <!-- Base: Natural Architectural Tone -->
-                ${renderPlateImage(proc.stage5Tone.url, proc.stage5Tone.alt)}
-                <!-- Overlay: Refined Monochrome Contrast -->
+                <!-- Base: Original Colour Photograph -->
+                ${renderPlateImage(proc.stage5Tone.before, proc.stage5Tone.beforeAlt)}
+                <!-- Overlay: Edited Monochrome Photograph -->
                 <div id="tonalAfterWrap" class="tonal-after-wrap" data-after-wrap>
                   <img
-                    src="${proc.stage5Tone.url}"
-                    alt="${proc.stage5Tone.alt}"
+                    src="${proc.stage5Tone.after}"
+                    alt="${proc.stage5Tone.afterAlt}"
                     class="w-full h-full object-cover block"
-                    style="filter: grayscale(100%) contrast(1.22) brightness(0.95);"
                   />
                 </div>
                 <!-- Labels -->
-                <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">NATURAL TONE</span>
-                <span class="absolute top-4 right-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">MONOCHROME STUDY</span>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">ORIGINAL COLOUR</span>
+                <span class="absolute top-4 right-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">MONOCHROME EDIT</span>
                 <!-- Divider & Handle -->
                 <div id="tonalDivider" class="tonal-divider" data-compare-divider></div>
                 <div id="tonalHandle" class="tonal-handle" data-compare-handle aria-hidden="true">
@@ -1322,7 +1253,7 @@
             aria-label="Compare ${item.title} before and after editing"
           >
             <div class="plate-frame ${item.aspect} w-full">
-              ${renderPlateImage(item.url, item.title)}
+              ${renderPlateImage(item.url, item.alt)}
             </div>
             <figcaption class="mt-4 flex items-baseline justify-between gap-4">
               <div>
@@ -1339,7 +1270,7 @@
       grid.querySelectorAll('[data-lightbox-id]').forEach(btn => {
         btn.addEventListener('click', () => {
           const id = Number(btn.getAttribute('data-lightbox-id'));
-          openLightbox(id, items);
+          openLightbox(id, items, btn);
         });
       });
 
@@ -1482,7 +1413,7 @@
       divider.style.left = `${value}%`;
       handle.style.left = `${value}%`;
       container.setAttribute('aria-valuenow', String(Math.round(value)));
-      container.setAttribute('aria-valuetext', `Before ${100 - Math.round(value)}%, after ${Math.round(value)}%`);
+      container.setAttribute('aria-valuetext', `Before ${Math.round(value)}%, after ${100 - Math.round(value)}%`);
     }
 
     function initImageComparisonSliders(root = document) {
@@ -1551,6 +1482,7 @@
     // =========================================================================
     let lbList = [];
     let lbIndex = 0;
+    let lbTrigger = null;
     const lightboxEl = document.getElementById('lightbox');
     const lbImage = document.getElementById('lbImage');
     const lbCompare = document.getElementById('lbCompare');
@@ -1562,18 +1494,54 @@
     const lbTitle = document.getElementById('lbTitle');
     const lbNote = document.getElementById('lbNote');
 
-    function openLightbox(id, list) {
+    function setLightboxBackgroundInert(isInert) {
+      Array.from(document.body.children)
+        .filter(element => element !== lightboxEl && !['SCRIPT', 'STYLE'].includes(element.tagName))
+        .forEach(element => { element.inert = isInert; });
+    }
+
+    function openLightbox(id, list, trigger) {
       lbList = list;
       lbIndex = Math.max(0, list.findIndex(item => item.id === id));
+      lbTrigger = trigger;
+      lightboxEl.inert = false;
+      lightboxEl.setAttribute('aria-hidden', 'false');
+      setLightboxBackgroundInert(true);
       updateLightboxContent();
       lightboxEl.classList.add('open');
       document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
     }
 
     function closeLightbox() {
       lightboxEl.classList.remove('open');
+      lightboxEl.setAttribute('aria-hidden', 'true');
+      lightboxEl.inert = true;
+      setLightboxBackgroundInert(false);
       document.body.style.overflow = '';
+      if (lbTrigger?.isConnected) lbTrigger.focus();
+      lbTrigger = null;
     }
+
+    lightboxEl.addEventListener('keydown', event => {
+      if (event.key !== 'Tab') return;
+      const focusable = Array.from(lightboxEl.querySelectorAll('button:not(:disabled), [tabindex="0"]'))
+        .filter(element => element.getClientRects().length > 0);
+      if (!focusable.length) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !lightboxEl.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !lightboxEl.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
     function updateLightboxContent() {
       const item = lbList[lbIndex];
@@ -1749,6 +1717,7 @@
       mobileMenu.classList.remove('open');
       mobileMenuBackdrop.classList.remove('open');
       mobileMenu.setAttribute('aria-hidden', 'true');
+      mobileMenu.inert = true;
       document.body.classList.remove('mobile-menu-open');
       menuIconOpen.classList.remove('hidden');
       menuIconClose.classList.add('hidden');
@@ -1760,6 +1729,7 @@
     function openMobileMenu() {
       mobileMenu.classList.add('open');
       mobileMenuBackdrop.classList.add('open');
+      mobileMenu.inert = false;
       mobileMenu.setAttribute('aria-hidden', 'false');
       document.body.classList.add('mobile-menu-open');
       menuIconOpen.classList.add('hidden');
