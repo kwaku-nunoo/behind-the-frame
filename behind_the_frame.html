@@ -176,9 +176,9 @@
       right: 0;
       bottom: 0;
       z-index: 41;
-      width: min(19rem, 88vw);
+      width: min(18rem, 74vw);
       overflow-y: auto;
-      padding: 1.5rem;
+      padding: 1.25rem;
       background: var(--bg-ivory);
       border-left: 1px solid var(--hairline);
       box-shadow: -12px 0 32px rgba(27, 26, 24, 0.08);
@@ -382,14 +382,8 @@
   <!-- Mobile Editorial Drawer -->
   <div id="mobileMenuBackdrop" class="mobile-menu-backdrop xl:hidden" aria-hidden="true"></div>
   <aside id="mobileMenu" class="mobile-drawer xl:hidden" aria-label="Exhibition navigation" aria-hidden="true">
-    <div class="flex items-center justify-between mb-5">
+  <div class="mb-5">
       <p class="text-[10px] tracking-[0.24em] uppercase text-muted">CHAPTERS</p>
-      <button id="mobileMenuClose" type="button" aria-label="Close Exhibition Menu" class="p-2 -mr-2 text-muted hover:text-charcoal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-          <line x1="5" y1="5" x2="19" y2="19" />
-          <line x1="19" y1="5" x2="5" y2="19" />
-        </svg>
-      </button>
     </div>
     <nav aria-label="Mobile Exhibition Chapters" class="flex flex-col">
       <a href="#home" data-route="home" class="mobile-nav-link text-xs tracking-[0.14em] uppercase text-muted hover:text-charcoal py-3 border-b hairline-b transition-colors">HOME</a>
@@ -1754,7 +1748,6 @@
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
-    const mobileMenuClose = document.getElementById('mobileMenuClose');
     const menuIconOpen = document.getElementById('menuIconOpen');
     const menuIconClose = document.getElementById('menuIconClose');
 
@@ -1779,7 +1772,7 @@
       menuIconClose.classList.remove('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', 'true');
       mobileMenuBtn.setAttribute('aria-label', 'Close Exhibition Menu');
-      mobileMenuClose.focus();
+      mobileMenu.querySelector('a').focus();
     }
 
     mobileMenuBtn.addEventListener('click', () => {
@@ -1787,7 +1780,6 @@
       else openMobileMenu();
     });
 
-    mobileMenuClose.addEventListener('click', () => closeMobileMenu(true));
     mobileMenuBackdrop.addEventListener('click', () => closeMobileMenu(true));
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => closeMobileMenu());
