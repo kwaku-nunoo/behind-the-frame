@@ -18,14 +18,17 @@
       theme: {
         extend: {
           colors: {
-            ivory: '#F7F1E3',
-            cream: '#E5EEE7',
-            paper: '#F2E2BD',
-            charcoal: '#24332F',
-            muted: '#63706A',
-            earth: '#B65C3A',
-            saffron: '#D99A2B',
-            gallerydark: '#173B39',
+            ivory: '#FFF8EA',
+            cream: '#DDF3E8',
+            paper: '#FFE3A1',
+            charcoal: '#18364A',
+            muted: '#536B78',
+            earth: '#C9443D',
+            saffron: '#FFC857',
+            teal: '#159A8C',
+            sky: '#55B8E8',
+            lilac: '#E8DDF7',
+            gallerydark: '#12364A',
           },
           fontFamily: {
             serif: ['"Libre Caslon Text"', 'Georgia', 'serif'],
@@ -38,15 +41,18 @@
 
   <style>
     :root {
-      --bg-ivory: #F7F1E3;
-      --bg-cream: #E5EEE7;
-      --bg-paper: #F2E2BD;
-      --ink-charcoal: #24332F;
-      --ink-muted: #63706A;
-      --accent-earth: #B65C3A;
-      --accent-saffron: #D99A2B;
-      --hairline: rgba(36, 51, 47, 0.16);
-      --gallery-dark: #173B39;
+      --bg-ivory: #FFF8EA;
+      --bg-cream: #DDF3E8;
+      --bg-paper: #FFE3A1;
+      --ink-charcoal: #18364A;
+      --ink-muted: #536B78;
+      --accent-earth: #C9443D;
+      --accent-saffron: #FFC857;
+      --accent-teal: #159A8C;
+      --accent-sky: #55B8E8;
+      --accent-lilac: #E8DDF7;
+      --hairline: rgba(24, 54, 74, 0.16);
+      --gallery-dark: #12364A;
       --font-display: 'Libre Caslon Text', Georgia, serif;
       --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
     }
@@ -183,7 +189,7 @@
       padding: 1.25rem;
       background: var(--bg-ivory);
       border-left: 1px solid var(--hairline);
-      box-shadow: -12px 0 32px rgba(36, 51, 47, 0.12);
+      box-shadow: -12px 0 32px rgba(24, 54, 74, 0.16);
       transform: translateX(100%);
       visibility: hidden;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -256,7 +262,7 @@
       bottom: 0;
       left: 50%;
       width: 1px;
-      background-color: rgba(247, 241, 227, 0.9);
+      background-color: rgba(255, 248, 234, 0.92);
       pointer-events: none;
     }
     .tonal-handle {
@@ -267,8 +273,8 @@
       width: 38px;
       height: 38px;
       border-radius: 9999px;
-      background-color: rgba(247, 241, 227, 0.95);
-      border: 1px solid rgba(36, 51, 47, 0.28);
+      background-color: rgba(255, 248, 234, 0.96);
+      border: 1px solid rgba(24, 54, 74, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -309,13 +315,13 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#F2E2BD] selection:text-[#24332F]">
+<body class="min-h-screen flex flex-col selection:bg-[#FFC857] selection:text-[#18364A]">
 
   <!-- =====================================================================
        FIXED EDITORIAL HEADER NAVIGATION
        Exact Labels: HOME | RESEARCH & CONCEPT | CREATIVE PROCESS | GALLERY | OTHER COLLECTIONS | REFLECTIONS
   ===================================================================== -->
-  <header class="fixed top-0 left-0 right-0 z-40 bg-[#F7F1E3]/92 backdrop-blur-md hairline-b">
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#FFF8EA]/92 backdrop-blur-md hairline-b">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
       <!-- Exhibition Brand Mark -->
       <a href="#home" data-route="home" class="group flex flex-col leading-none focus:outline-none">
@@ -380,7 +386,7 @@
   <!-- =====================================================================
        AUTHOR & COURSE DETAILS
   ===================================================================== -->
-  <footer class="mt-20 hairline-t bg-[#E5EEE7]/80">
+  <footer class="mt-20 hairline-t bg-[#DDF3E8]/90">
     <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-8 md:py-10 text-center">
       <div class="space-y-2 text-[10px] md:text-xs tracking-[0.14em] uppercase text-muted">
         <p class="font-medium text-charcoal">KYEI MENSAH OFORI &mdash; 1089425</p>
@@ -434,8 +440,8 @@
           <div class="tonal-after-wrap" data-after-wrap>
             <img id="lbAfterImage" src="" alt="" class="absolute inset-0 w-full h-full object-contain" />
           </div>
-          <span class="absolute top-3 left-3 text-[10px] tracking-[0.18em] uppercase bg-[#141311]/75 text-[#F5F1E8] px-2.5 py-1 pointer-events-none">BEFORE</span>
-          <span class="absolute top-3 right-3 text-[10px] tracking-[0.18em] uppercase bg-[#141311]/75 text-[#F5F1E8] px-2.5 py-1 pointer-events-none">AFTER</span>
+          <span class="absolute top-3 left-3 text-[10px] tracking-[0.18em] uppercase bg-[#12364A]/85 text-[#FFF8EA] px-2.5 py-1 pointer-events-none">BEFORE</span>
+          <span class="absolute top-3 right-3 text-[10px] tracking-[0.18em] uppercase bg-[#12364A]/85 text-[#FFF8EA] px-2.5 py-1 pointer-events-none">AFTER</span>
           <div class="tonal-divider" data-compare-divider></div>
           <div class="tonal-handle" data-compare-handle aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -481,10 +487,10 @@
      */
     const EXHIBITION_ASSETS = {
       hero: {
-        plate: 'PLATE 00',
-        title: 'Rooftops Beyond the Rail',
-        url: 'after 1.jpeg',
-        alt: 'Black-and-white campus rooftops seen through a blurred foreground railing',
+        plate: 'PLATE III',
+        title: 'Colour Across the Facade',
+        url: 'after 3.jpeg',
+        alt: 'Warm yellow KNUST building with repeated balconies, geometric facade panels, and trees',
       },
 
       shulmanPortrait: {
@@ -724,7 +730,7 @@
         <a
           href="${href}"
           data-route="${route}"
-          class="group inline-flex items-center justify-between gap-8 px-6 py-4 min-w-[250px] bg-[#B65C3A] text-white border border-[#B65C3A] shadow-[0_10px_30px_rgba(182,92,58,0.22)] text-xs tracking-[0.18em] uppercase transition-all duration-300 hover:bg-[#94472E] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B65C3A] focus-visible:ring-offset-2"
+          class="group inline-flex items-center justify-between gap-8 px-6 py-4 min-w-[250px] bg-[#C9443D] text-white border border-[#C9443D] shadow-[0_10px_30px_rgba(201,68,61,0.3)] text-xs tracking-[0.18em] uppercase transition-all duration-300 hover:bg-[#A93430] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C9443D] focus-visible:ring-offset-2"
         >
           <span>${label}</span>
           <span class="text-lg transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
@@ -753,59 +759,63 @@
 
       return `
         <article class="chapter-view">
-          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-12 md:pt-16 pb-12 md:pb-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-14 items-center">
-              <div class="lg:col-span-5 text-left">
-                <p class="text-[10px] md:text-[11px] tracking-[0.26em] uppercase text-earth mb-5">
-                  KNUST &middot; MID-SEMESTER PROJECT
+          <section class="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-[#12364A] px-6 pb-12 pt-16 md:px-12 md:pb-16 lg:items-center">
+            <img src="${hero.url}" alt="${hero.alt}" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#12364A]/95 via-[#12364A]/75 to-[#12364A]/35 md:bg-gradient-to-r md:from-[#12364A]/95 md:via-[#12364A]/75 md:to-[#12364A]/20" aria-hidden="true"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_22%,rgba(255,200,87,0.22),transparent_42%)]" aria-hidden="true"></div>
+
+            <div class="relative z-10 w-full max-w-[1440px] mx-auto">
+              <div class="max-w-3xl">
+                <p class="inline-flex items-center gap-2 bg-[#FFC857] px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase text-[#18364A] font-semibold">
+                  <span class="h-2 w-2 rounded-full bg-[#C9443D]" aria-hidden="true"></span>
+                  KNUST &middot; AFTER 5 PM
                 </p>
-                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl 2xl:text-7xl font-light tracking-[0.08em] uppercase text-charcoal leading-[1.05]">
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light tracking-[0.06em] uppercase text-[#FFF8EA] leading-[0.98] mt-7">
                   <span class="block">BEHIND</span>
-                  <span class="block whitespace-nowrap text-earth">THE FRAME</span>
+                  <span class="block text-[#FFC857]">THE FRAME</span>
                 </h1>
-                <p class="font-serif italic text-xl md:text-2xl text-earth font-light mt-7">
+                <p class="font-serif italic text-2xl md:text-3xl text-[#FFD9A0] font-light mt-7">
                   “What happens when the people leave?”
                 </p>
-                <p class="text-sm md:text-base leading-relaxed text-charcoal/75 mt-4 max-w-md">
+                <p class="text-sm md:text-base leading-relaxed text-[#FFF8EA]/90 mt-4 max-w-xl">
                   After 5 p.m., the familiar shifts. Follow the light and shadow; each frame reveals what the busy day left unseen.
                 </p>
-                <div class="w-10 h-px bg-charcoal/25 mt-7 mb-5"></div>
-                <p class="text-xs tracking-[0.2em] uppercase text-charcoal font-medium">
-                  KYEI MENSAH OFORI
-                </p>
-                <p class="text-[10px] tracking-[0.18em] uppercase text-muted mt-2">
-                  COMMUNICATION DESIGN &middot; YEAR 2
-                </p>
-              </div>
-
-              <figure class="lg:col-span-7 reveal">
-                <div class="plate-frame aspect-[16/10] md:aspect-[16/9] w-full">
-                  ${renderPlateImage(hero.url, hero.alt, '', true)}
+                <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-5">
+                  ${renderChapterCta('#research-concept', 'research-concept', 'ENTER THE EXHIBITION')}
+                  <p class="text-[10px] tracking-[0.18em] uppercase text-[#FFF8EA]/75">
+                    KYEI MENSAH OFORI &middot; COMMUNICATION DESIGN
+                  </p>
                 </div>
-                <figcaption class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-4 text-[10px] tracking-[0.2em] uppercase text-muted">
-                  <span>${hero.plate} &mdash; ${hero.title}</span>
-                </figcaption>
-              </figure>
+              </div>
+              <p class="absolute right-0 bottom-0 hidden lg:block text-[10px] tracking-[0.2em] uppercase text-[#FFF8EA]/75">
+                ${hero.plate} &mdash; ${hero.title}
+              </p>
             </div>
           </section>
 
-          <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-4 pb-12 md:pb-20">
-            <div class="hairline-t hairline-b py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 items-center">
-              <div class="md:col-span-3">
-                <p class="text-[10px] tracking-[0.24em] uppercase text-earth">THE PROJECT</p>
-                <p class="text-[10px] tracking-[0.18em] uppercase text-muted mt-2">AFTER 5 PM</p>
-              </div>
-              <div class="md:col-span-6">
-                <h2 class="font-serif text-2xl md:text-3xl leading-tight font-light text-charcoal">
-                  A quieter side of campus.
+          <section class="max-w-[1440px] mx-auto px-6 md:px-12 py-14 md:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
+              <div>
+                <p class="text-[10px] tracking-[0.24em] uppercase text-earth mb-3">THE JOURNEY</p>
+                <h2 class="font-serif text-3xl md:text-4xl leading-tight font-light text-charcoal">
+                  There’s more beyond the frame.
                 </h2>
-                <p class="text-sm md:text-base leading-relaxed text-charcoal/80 font-light mt-3">
-                  Explore the research, creative choices, and original-to-edited comparisons behind each frame.
-                </p>
               </div>
-              <div class="md:col-span-3 md:flex md:justify-end md:pl-4">
-                ${renderChapterCta('#research-concept', 'research-concept', 'EXPLORE THE EXHIBITION')}
-              </div>
+              <p class="text-sm text-muted max-w-md">Follow the story from first idea to final image.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-5">
+              <a href="#research-concept" data-route="research-concept" class="group bg-[#DDF3E8] p-5 md:p-7 transition-transform duration-300 hover:-translate-y-1">
+                <span class="text-[10px] tracking-[0.2em] uppercase text-[#006B60]">01 &middot; THE IDEA</span>
+                <span class="block font-serif text-xl md:text-2xl text-charcoal mt-3">Look closer <span aria-hidden="true">&rarr;</span></span>
+              </a>
+              <a href="#creative-process" data-route="creative-process" class="group bg-[#FFE3A1] p-5 md:p-7 transition-transform duration-300 hover:-translate-y-1">
+                <span class="text-[10px] tracking-[0.2em] uppercase text-[#864600]">02 &middot; THE MAKING</span>
+                <span class="block font-serif text-xl md:text-2xl text-charcoal mt-3">See the process <span aria-hidden="true">&rarr;</span></span>
+              </a>
+              <a href="#gallery" data-route="gallery" class="group bg-[#E8DDF7] p-5 md:p-7 transition-transform duration-300 hover:-translate-y-1">
+                <span class="text-[10px] tracking-[0.2em] uppercase text-[#7252A5]">03 &middot; THE REVEAL</span>
+                <span class="block font-serif text-xl md:text-2xl text-charcoal mt-3">Compare the frames <span aria-hidden="true">&rarr;</span></span>
+              </a>
             </div>
           </section>
         </article>
@@ -850,7 +860,7 @@
           </section>
 
           <!-- Dedicated Editorial Feature: THE PHILOSOPHY OF SEEING (Julius Shulman) -->
-          <section class="bg-[#E5EEE7] hairline-t hairline-b py-20 md:py-28">
+          <section class="bg-[#DDF3E8] hairline-t hairline-b py-20 md:py-28">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-10 hairline-b mb-14 reveal">
                 <div>
@@ -865,7 +875,7 @@
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                 <!-- Archival Portrait Plate -->
                 <figure class="lg:col-span-4 reveal">
-                  <div class="p-3 bg-[#F2E2BD] hairline-all">
+                  <div class="p-3 bg-[#FFE3A1] hairline-all">
                     <div class="plate-frame aspect-[4/5]">
                       ${renderPlateImage(shulman.url, shulman.alt, 'archival-mono')}
                     </div>
@@ -885,7 +895,7 @@
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <blockquote class="bg-[#F7F1E3]/90 p-6 md:p-8 border-t-2 border-saffron">
+                    <blockquote class="bg-[#FFF8EA]/95 p-6 md:p-8 border-t-4 border-saffron">
                       <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">01 &middot; LIGHT &amp; SHADOW</p>
                       <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
                         "Shadows have always been sources of mystery, vagueness, drama and dimension."
@@ -898,7 +908,7 @@
                       </p>
                     </blockquote>
 
-                    <blockquote class="bg-[#F7F1E3]/90 p-6 md:p-8 border-t-2 border-saffron">
+                    <blockquote class="bg-[#FFF8EA]/95 p-6 md:p-8 border-t-4 border-saffron">
                       <p class="text-[10px] tracking-[0.2em] uppercase text-earth mb-4">02 &middot; COMPOSITION</p>
                       <p class="font-serif italic text-2xl md:text-[26px] text-charcoal leading-[1.4]">
                         "Watch the edges."
@@ -979,7 +989,7 @@
           </section>
 
           <section class="max-w-[1280px] mx-auto px-6 md:px-12 pb-12 md:pb-16 reveal">
-            <div class="hairline-t hairline-b bg-[#E5EEE7]/80 px-6 md:px-8 py-7 md:py-8">
+            <div class="hairline-t hairline-b bg-[#FFE3A1] px-6 md:px-8 py-7 md:py-8">
               <h2 class="font-serif text-2xl md:text-3xl font-light tracking-[0.04em] text-charcoal">
                 MATERIALS AND EQUIPMENT
               </h2>
@@ -1038,7 +1048,7 @@
           </section>
 
           <!-- STAGE 02 — FINDING THE LIGHT (Side-by-Side Comparison) -->
-          <section class="bg-[#E5EEE7] hairline-t hairline-b py-16 md:py-24 reveal">
+          <section class="bg-[#DDF3E8] hairline-t hairline-b py-16 md:py-24 reveal">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
                 <div class="lg:col-span-5">
@@ -1078,7 +1088,7 @@
                   Arranging leading lines, framing boundaries, balance, and negative space so every edge of the photograph carries intention.
                 </p>
               </div>
-              <button id="toggleGuidesBtn" type="button" class="self-start md:self-end px-5 py-2.5 hairline-all text-[10px] tracking-[0.22em] uppercase text-charcoal hover:bg-[#F2E2BD] transition-colors">
+              <button id="toggleGuidesBtn" type="button" class="self-start md:self-end px-5 py-2.5 hairline-all text-[10px] tracking-[0.22em] uppercase text-charcoal hover:bg-[#FFE3A1] transition-colors">
                 SHOW COMPOSITION GUIDES
               </button>
             </div>
@@ -1143,7 +1153,7 @@
           </section>
 
           <!-- STAGE 05 — COLOUR & TONE (Interactive Before/After Slider) -->
-          <section class="bg-[#E5EEE7] hairline-t hairline-b py-16 md:py-24 reveal">
+          <section class="bg-[#DDF3E8] hairline-t hairline-b py-16 md:py-24 reveal">
             <div class="max-w-[1280px] mx-auto px-6 md:px-12">
               <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
                 <div class="lg:col-span-5">
@@ -1169,8 +1179,8 @@
                   />
                 </div>
                 <!-- Labels -->
-                <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">ORIGINAL COLOUR</span>
-                <span class="absolute top-4 right-4 text-[10px] tracking-[0.2em] uppercase bg-[#141311]/70 text-[#F5F1E8] px-3 py-1.5 pointer-events-none">MONOCHROME EDIT</span>
+                <span class="absolute top-4 left-4 text-[10px] tracking-[0.2em] uppercase bg-[#12364A]/80 text-[#FFF8EA] px-3 py-1.5 pointer-events-none">ORIGINAL COLOUR</span>
+                <span class="absolute top-4 right-4 text-[10px] tracking-[0.2em] uppercase bg-[#12364A]/80 text-[#FFF8EA] px-3 py-1.5 pointer-events-none">MONOCHROME EDIT</span>
                 <!-- Divider & Handle -->
                 <div id="tonalDivider" class="tonal-divider" data-compare-divider></div>
                 <div id="tonalHandle" class="tonal-handle" data-compare-handle aria-hidden="true">
@@ -1227,11 +1237,14 @@
                   THE EXHIBITION
                 </h1>
               </div>
-              <p class="font-serif italic text-lg md:text-xl text-muted max-w-md">
-                Select a photograph to compare its original and edited versions.
+              <p class="font-serif italic text-lg md:text-xl text-earth max-w-md">
+                Every frame has another story.
               </p>
             </div>
-
+            <p id="galleryInstruction" class="inline-flex items-center gap-2 mt-7 bg-[#FFC857] px-4 py-3 text-xs md:text-sm font-semibold tracking-[0.08em] text-[#18364A]">
+              <span aria-hidden="true">01</span>
+              TAP OR CLICK ANY PHOTO TO REVEAL ITS BEFORE &amp; AFTER SLIDER
+            </p>
           </section>
 
           <!-- Curated Masonry Photography Grid -->
@@ -1260,18 +1273,22 @@
           <button
             type="button"
             data-lightbox-id="${item.id}"
-            class="w-full text-left group focus:outline-none"
-            aria-label="Compare ${item.title} before and after editing"
+            class="w-full text-left group focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#006B60] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFF8EA]"
+            aria-label="Open before-and-after slider for ${item.title}"
+            aria-describedby="galleryInstruction"
           >
             <div class="plate-frame ${item.aspect} w-full">
               ${renderPlateImage(item.url, item.alt)}
+              <span aria-hidden="true" class="absolute bottom-3 left-3 inline-flex items-center gap-2 bg-[#FFC857] px-3 py-2 text-[9px] md:text-[10px] font-semibold tracking-[0.14em] uppercase text-[#18364A] shadow-lg">
+                TAP TO COMPARE <span class="text-sm">&rarr;</span>
+              </span>
             </div>
             <figcaption class="mt-4 flex items-baseline justify-between gap-4">
               <div>
                 <span class="block text-[10px] tracking-[0.2em] uppercase text-muted">${item.plate} &middot; ${item.principle}</span>
                 <span class="block font-serif text-lg md:text-xl text-charcoal mt-0.5 group-hover:text-earth transition-colors">${item.title}</span>
               </div>
-              <span class="text-[10px] tracking-[0.18em] uppercase text-muted opacity-0 group-hover:opacity-100 transition-opacity shrink-0">VIEW</span>
+              <span class="text-[10px] tracking-[0.18em] uppercase text-earth shrink-0">COMPARE &middot; ${String(item.id).padStart(2, '0')}</span>
             </figcaption>
           </button>
         </figure>
